@@ -1,5 +1,6 @@
 "use client";
 
+import { shouldSkipOptimization } from "@/lib/images";
 import * as React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -102,7 +103,7 @@ function PostcardComposer({ open, onOpenChange, name, subject, onSend }: Postcar
                     alt={subject.alt}
                     fill
                     sizes="480px"
-                    unoptimized={subject.src.endsWith(".svg")}
+                    unoptimized={shouldSkipOptimization(subject.src)}
                     className="object-cover"
                   />
                 </div>

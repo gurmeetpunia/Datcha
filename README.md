@@ -8,24 +8,46 @@ photo or answer, with one line) and **chats that start themselves** (an icebreak
 suggested replies).
 
 Stack: Next.js 16 (App Router, Cache Components), TypeScript strict, Tailwind CSS v4 + shadcn/ui
-(Radix), Zod, Supabase (from Phase 2). See [DECISIONS.md](DECISIONS.md) and [CHECKLIST.md](CHECKLIST.md).
+(Radix), Zod, Supabase (Postgres, Auth, Storage, RLS). See [DECISIONS.md](DECISIONS.md) and
+[CHECKLIST.md](CHECKLIST.md).
 
 ## Setup
 
-Requires Node 20+ and pnpm 10.
+Requires Node 20+ and pnpm 10. Pick **one** database option.
+
+**A. Hosted Supabase project** (no Docker needed)
 
 ```bash
 pnpm install
+cp .env.example .env.local          # paste the project URL + anon key
+pnpm exec supabase login
+pnpm exec supabase link --project-ref <your-project-ref>
+pnpm exec supabase db push          # applies supabase/migrations
+pnpm db:types:remote                # regenerates types/database.ts
+pnpm dev
+```
+
+Then, in the Supabase dashboard:
+1. **Authentication → Email templates → Magic Link** (and **Confirm signup**): paste
+   `supabase/templates/magic_link.html`, so the email carries the 6-digit code.
+2. **Authentication → URL configuration**: add `http://localhost:3000/auth/callback` and your
+   production `/auth/callback` URL to the redirect allow-list.
+3. **Authentication → Providers → Google**: add your Google OAuth client ID and secret.
+
+**B. Local Supabase stack** (needs Docker Desktop)
+
+```bash
+pnpm install
+pnpm db:start                       # prints the local URL + anon key for .env.local
 cp .env.example .env.local
-pnpm dev            # http://localhost:3000, styleguide at /styleguide
+pnpm db:types && pnpm dev           # Studio at http://127.0.0.1:54323, emails at :54324
 ```
 
 Checks (run at the end of every phase):
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm build
+pnpm typecheck && pnpm lint && pnpm build
+pnpm db:test                        # pgTAP, needs the local stack
 ```
 
 ## Environment variables
@@ -33,19 +55,25 @@ pnpm build
 | Variable | Needed from | Notes |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Phase 1 | Canonical URL for metadata/OG/sitemap. Defaults to localhost, or the Vercel production URL. |
-| `NEXT_PUBLIC_SUPABASE_URL` | Phase 2 | Not used yet. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Phase 2 | Not used yet. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Phase 2 | Required. Without it, `/auth` says sign-in isn't configured. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Phase 2 | Required. Safe for the browser; RLS protects the data. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Phase 3 | Server-only. Not used yet. |
+| `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` / `_SECRET` | Phase 2 | Local stack only. Hosted projects set these in the dashboard. |
 
 ## Where things live
 
-- `app/(public)` landing + `/styleguide`, `app/(auth)` sign-in, `app/(app)` the signed-in shell
+- `app/(public)` landing + `/styleguide`, `app/(auth)` sign-in, `app/(onboarding)` the 6 steps,
+  `app/(app)` the signed-in shell
+- `proxy.ts` refreshes the Supabase session and routes signed-out / not-onboarded users
+- `lib/supabase/{server,client,middleware}.ts` Supabase clients; `lib/auth.ts` the current-user helper
+- `supabase/migrations` schema, RLS and storage policies; `supabase/tests` pgTAP
 - `components/ui` design-system components (all shown on `/styleguide`)
-- `config/product.ts` business rules (edition size, drop time, note length, limits)
-- `messages/en.json` every UI string, read through `t()` from `lib/i18n.ts`
-- `features/*` per-feature actions, queries and Zod schemas
+- `config/product.ts` business rules; `messages/en.json` every UI string
+- `features/*` per-feature actions, queries, Zod schemas and components
 
 ## Status
 
-Phase 1 of 7 is done. There is **no backend yet**: sign-in, profiles, editions, likes and chat aren't
-live. App pages show an honest "opens in Phase N" state rather than fake data.
+Phases 1–2 of 7 are built. **No live Supabase project is connected yet**, so sign-in, onboarding and
+the profile editor have only been checked as far as they work without one (see CHECKLIST.md).
+`types/database.ts` is hand-written to match the migration until it can be generated.
+Discover, likes, matches and chat open in Phases 4–5.

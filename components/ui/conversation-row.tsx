@@ -1,3 +1,4 @@
+import { shouldSkipOptimization } from "@/lib/images";
 import Image from "next/image";
 import Link from "next/link";
 import { t } from "@/lib/i18n";
@@ -45,7 +46,7 @@ function ConversationRow({
           alt={photo.alt}
           fill
           sizes="56px"
-          unoptimized={photo.src.endsWith(".svg")}
+          unoptimized={shouldSkipOptimization(photo.src)}
           className="rounded-full object-cover"
         />
         {online ? (

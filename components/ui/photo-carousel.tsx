@@ -1,5 +1,6 @@
 "use client";
 
+import { shouldSkipOptimization } from "@/lib/images";
 import * as React from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -93,7 +94,7 @@ function PhotoCarousel({
               fill
               sizes="(min-width: 1024px) 520px, 100vw"
               priority={priority && index === 0}
-              unoptimized={photo.src.endsWith(".svg")}
+              unoptimized={shouldSkipOptimization(photo.src)}
               className="object-cover"
               draggable={false}
             />

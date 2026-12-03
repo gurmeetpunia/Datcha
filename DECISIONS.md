@@ -37,3 +37,52 @@ tw-animate-css). Framer Motion is added in Phase 4 for the swipe gesture and mat
 ## 007 · Sample photos are abstract SVGs
 The styleguide uses generated illustrations in `public/samples/` instead of stock photos of real
 people. `next/image` serves them with `unoptimized` because SVGs aren't optimised.
+
+## 008 · Phase 2 ships only the tables it needs
+The Phase 2 migration creates profiles, preferences, photos, interests, prompts and their join
+tables, with RLS and the photos bucket. Swipes, matches, messages, editions and the safety tables
+come in Phase 3's migration, as the brief orders the phases.
+
+## 009 · Database types are hand-written until a database exists
+Neither Docker nor a Supabase project was available while building Phase 2, so
+`supabase gen types` could not run. `types/database.ts` follows the generator's exact shape and is
+marked hand-written. `pnpm db:types` / `pnpm db:types:remote` overwrite it.
+
+## 010 · Onboarding progress is derived from data, not a step counter
+Each step is complete when its data exists (name+DOB, gender+show-me, city+intention, 3–10
+interests, 3–6 photos with a primary, 3 prompts). Resuming means finding the first incomplete step,
+so there's no stored step number to go stale. `complete_onboarding()` re-checks everything in
+Postgres before setting `onboarded_at`.
+
+## 011 · The onboarded flag is mirrored into auth app_metadata
+`complete_onboarding()` (security definer) also sets `app_metadata.onboarded = true`. The proxy
+already calls `supabase.auth.getUser()` to refresh the session, so it can route people
+(signed out → /auth, not onboarded → /onboarding) without an extra database query per request.
+Users can't write app_metadata themselves. Pages and actions still check the user, so the proxy is
+for routing, not security.
+
+## 012 · Column-level grants protect system fields
+`authenticated` may update only the profile's own editable columns. `is_verified`, `is_seed`,
+`onboarded_at` and photo `status` have no grant, so a user can't set them even on their own row.
+
+## 013 · 18+ is enforced three times
+Zod in the Server Action (age in IST), a CHECK constraint on `profiles.birth_date`, and the date
+picker's `max`. The CHECK is the one that can't be bypassed.
+
+## 014 · Photos: client-side WebP, post-moderation, unoptimised delivery
+The browser resizes to 1600px max and re-encodes as WebP (stripping EXIF/GPS), stepping quality
+down until it's ≤4 MB, then uploads straight to the private bucket at `{user_id}/{uuid}.webp`.
+Storage RLS limits each user to their own folder, and the bucket accepts only WebP up to 4 MB.
+Photos default to `approved` (post-moderation: reports and `/admin` can reject them in Phase 6)
+so new users aren't invisible while a moderation queue doesn't exist yet. Signed URLs change on
+every render, so `next/image` serves them `unoptimized`; the client already sized them.
+Reordering uses buttons (earlier/later/make main) instead of a drag library, which keeps it
+keyboard-accessible and adds no dependency.
+
+## 015 · `server-only` and the Supabase CLI as dependencies
+`server-only` makes importing server modules from client code a build error. The `supabase` CLI is
+a dev dependency so `pnpm db:*` scripts work without a global install.
+
+## 016 · React 19 form resets
+React resets a `<form action>` after the action runs. Actions return the submitted values in
+`ActionState.values` and fields use them as `defaultValue`, so a failed submit doesn't wipe input.

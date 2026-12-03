@@ -50,12 +50,32 @@
   },
   "auth": {
     "title": "Welcome to Datcha",
-    "comingSoon": "Sign-in with email OTP and Google is built in Phase 2. It isn't live yet."
+    "subtitle": "Sign in or create an account. Same door, either way.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Email me a code",
+    "codeLabel": "6-digit code",
+    "codeSent": "We sent a code to {email}. It works for 10 minutes.",
+    "verify": "Sign in",
+    "changeEmail": "Use a different email",
+    "resend": "Send a new code",
+    "or": "or",
+    "google": "Continue with Google",
+    "legal": "By continuing you confirm you're 18 or older.",
+    "rateLimited": "Too many codes too fast. Give it a minute and try again.",
+    "sendFailed": "We couldn't send that code. Check the email and try again.",
+    "codeWrong": "That code didn't work. It may have expired, so ask for a new one.",
+    "notConfigured": "Sign-in isn't live on this deployment yet: Supabase isn't configured.",
+    "notConfiguredBody": "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (see README), then restart.",
+    "errorCallback": "That sign-in link didn't work. Please try again.",
+    "errorOauth": "Google sign-in couldn't start. Please try again.",
+    "signOut": "Sign out"
   },
   "shell": {
     "phasePending": "This page opens in Phase {phase}",
     "phasePendingBody": "The screen exists, but its data isn't wired up yet. No fake profiles here.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "loading": "Loading…"
   },
   "pages": {
     "discover": {
@@ -218,5 +238,139 @@
     "long_term_open_short": "Long-term, open to short",
     "figuring_out": "Figuring it out",
     "friends_first": "Friends first"
+  },
+  "onboarding": {
+    "stepOf": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "saving": "Saving…",
+    "steps": {
+      "name": "First, the basics",
+      "identity": "About you",
+      "place": "Where and why",
+      "interests": "What you're into",
+      "photos": "Your photos",
+      "prompts": "Your prompts"
+    },
+    "name": {
+      "title": "What should we call you?",
+      "firstName": "First name",
+      "firstNameHint": "Just your first name. This is what people see.",
+      "birthDate": "Date of birth",
+      "birthDateHint": "We only show your age, never your birthday."
+    },
+    "identity": {
+      "title": "A little about you",
+      "gender": "I am a",
+      "pronouns": "Pronouns (optional)",
+      "pronounsPlaceholder": "e.g. she/her",
+      "showMe": "Show me",
+      "showMeHint": "Pick everyone you'd like to see. You can change this later."
+    },
+    "place": {
+      "title": "Where are you, and what are you looking for?",
+      "city": "City",
+      "cityPlaceholder": "Choose your city",
+      "intention": "I'm here for"
+    },
+    "interests": {
+      "title": "Pick {min} to {max} things you love",
+      "count": "{count} selected"
+    },
+    "photos": {
+      "title": "Add {min} to {max} photos",
+      "hint": "Clear, recent, just you in the first one. JPG, PNG or WebP up to 4 MB.",
+      "add": "Add photo",
+      "uploading": "Uploading…",
+      "primary": "Main photo",
+      "makePrimary": "Make main photo",
+      "moveEarlier": "Move photo {index} earlier",
+      "moveLater": "Move photo {index} later",
+      "remove": "Remove photo {index}",
+      "count": "{count} of {max}",
+      "tooBig": "That photo is over 4 MB, even after we shrank it. Try another.",
+      "wrongType": "Use a JPG, PNG or WebP photo.",
+      "uploadFailed": "Upload failed. Check your connection and try again.",
+      "unavailable": "Photo unavailable",
+      "alt": "Your photo {index}"
+    },
+    "prompts": {
+      "title": "Pick 3 prompts and answer them",
+      "prompt": "Prompt {index}",
+      "choose": "Choose a prompt",
+      "answer": "Your answer",
+      "answerPlaceholder": "Be specific. Specific is charming."
+    },
+    "preview": {
+      "title": "This is how people will see you",
+      "subtitle": "Looking good. Edit anything, or publish and see today's edition.",
+      "edit": "Edit",
+      "publish": "Publish my profile"
+    },
+    "incomplete": "A few things are still missing. Check each step and try again."
+  },
+  "profile": {
+    "title": "Your profile",
+    "photoAlt": "Photo {index} of {name}",
+    "preview": "Preview as others see you",
+    "previewTitle": "Preview",
+    "previewNote": "This is exactly what shows up in someone's edition.",
+    "backToEdit": "Back to editing",
+    "edit": "Edit",
+    "editSection": "Edit {section}",
+    "saved": "Saved.",
+    "sections": {
+      "basics": "Name and birthday",
+      "identity": "Gender and who you see",
+      "place": "City and intention",
+      "about": "Work and bio",
+      "interests": "Interests",
+      "photos": "Photos",
+      "prompts": "Prompts"
+    },
+    "about": {
+      "job": "What you do",
+      "jobPlaceholder": "e.g. Product designer",
+      "bio": "A short bio",
+      "bioPlaceholder": "Two lines that sound like you."
+    },
+    "visibility": {
+      "title": "Profile visibility",
+      "visible": "Visible",
+      "visibleBody": "You appear in other people's editions.",
+      "paused": "Paused",
+      "pausedBody": "You won't appear in new editions. Existing chats stay open."
+    },
+    "incomplete": "Your profile isn't complete yet."
+  },
+  "gender": {
+    "woman": "Woman",
+    "man": "Man",
+    "nonbinary": "Non-binary"
+  },
+  "genderPlural": {
+    "woman": "Women",
+    "man": "Men",
+    "nonbinary": "Non-binary people"
+  },
+  "errors": {
+    "required": "This one's needed.",
+    "pickOne": "Pick one.",
+    "tooLong": "Keep it under {max} characters.",
+    "nameRequired": "Tell us your first name.",
+    "nameLetters": "Letters only, please.",
+    "dateInvalid": "That doesn't look like a real date.",
+    "under18": "Datcha is for adults {minAge}+ only.",
+    "showMe": "Pick at least one.",
+    "interestsRange": "Pick between {min} and {max}.",
+    "pickPrompt": "Choose a prompt.",
+    "answerRequired": "Write an answer.",
+    "promptsDistinct": "Pick three different prompts.",
+    "photosMin": "Add at least {min} photos to continue.",
+    "photoLimit": "That's the max of {max} photos.",
+    "photoInvalid": "Something was off with that photo.",
+    "saveFailed": "Couldn't save that. Please try again.",
+    "emailInvalid": "That email doesn't look right.",
+    "otpInvalid": "Enter the 6-digit code from the email."
   }
 }

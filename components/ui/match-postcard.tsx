@@ -1,3 +1,4 @@
+import { shouldSkipOptimization } from "@/lib/images";
 import Image from "next/image";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ function MatchPostcard({ a, b, city, className }: MatchPostcardProps) {
               alt={person.photo.alt}
               fill
               sizes="200px"
-              unoptimized={person.photo.src.endsWith(".svg")}
+              unoptimized={shouldSkipOptimization(person.photo.src)}
               className="object-cover"
             />
           </div>

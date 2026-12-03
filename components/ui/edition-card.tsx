@@ -1,5 +1,6 @@
 "use client";
 
+import { shouldSkipOptimization } from "@/lib/images";
 import * as React from "react";
 import Image from "next/image";
 import { BadgeCheck, Briefcase, MapPin } from "lucide-react";
@@ -55,7 +56,7 @@ function PhotoFrame({
         fill
         sizes="(min-width: 1024px) 520px, 100vw"
         priority={priority}
-        unoptimized={photo.src.endsWith(".svg")}
+        unoptimized={shouldSkipOptimization(photo.src)}
         className="object-cover"
       />
       {onLike ? (
