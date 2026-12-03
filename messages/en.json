@@ -1,0 +1,222 @@
+{
+  "brand": {
+    "name": "Datcha",
+    "tagline": "More than just a match.",
+    "ageNotice": "18+ only. Real people, real intentions."
+  },
+  "meta": {
+    "title": "Datcha — More than just a match.",
+    "description": "A dating app that feels like a magazine, not a slot machine. A small daily edition of people, likes that come with a note, and chats that start themselves.",
+    "ogAlt": "Datcha — More than just a match."
+  },
+  "nav": {
+    "main": "Main",
+    "discover": "Discover",
+    "likes": "Likes",
+    "matches": "Matches",
+    "chats": "Chats",
+    "me": "Me",
+    "settings": "Settings",
+    "skipToContent": "Skip to content",
+    "home": "Datcha home"
+  },
+  "theme": {
+    "toggle": "Switch colour theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "landing": {
+    "login": "Log in",
+    "join": "Join Datcha",
+    "kicker": "The anti-swipe dating app",
+    "heroBody": "One small edition of people every evening. Likes that say what you liked. Chats that don't begin with \"hi\". Dating, but make it thoughtful.",
+    "heroNote": "no infinite scroll, promise",
+    "ideasTitle": "Three small ideas, one much nicer evening",
+    "editionsTitle": "Daily Editions",
+    "editionsBody": "Every day you get a short, hand-picked issue of {size} profiles. When it's done, it's done. The next one drops at {dropTime} IST, chai in hand.",
+    "postcardsTitle": "Postcard likes",
+    "postcardsBody": "Tap the exact photo or answer you liked and add one line, up to {noteMax} characters. They'll see what caught your eye, not just a thumbs up.",
+    "chatsTitle": "Chats that start themselves",
+    "chatsBody": "Every new match opens with a little poll (chai or espresso?) and three reply ideas pulled from both your profiles. No more awkward \"hey\".",
+    "closingTitle": "Slow down. Say something real.",
+    "closingBody": "Built for adults in Indian cities who'd rather have one good conversation than fifty dead matches.",
+    "footerStyleguide": "Styleguide",
+    "footerCopyright": "© Datcha",
+    "coverCount": "people, tonight",
+    "pollQuestion": "Chai or espresso?",
+    "pollChai": "Chai",
+    "pollEspresso": "Espresso"
+  },
+  "auth": {
+    "title": "Welcome to Datcha",
+    "comingSoon": "Sign-in with email OTP and Google is built in Phase 2. It isn't live yet."
+  },
+  "shell": {
+    "phasePending": "This page opens in Phase {phase}",
+    "phasePendingBody": "The screen exists, but its data isn't wired up yet. No fake profiles here.",
+    "backHome": "Back to home"
+  },
+  "pages": {
+    "discover": {
+      "title": "Today's edition"
+    },
+    "likes": {
+      "title": "Likes",
+      "subtitle": "People who sent you a postcard"
+    },
+    "matches": {
+      "title": "Matches"
+    },
+    "chats": {
+      "title": "Chats"
+    },
+    "me": {
+      "title": "Your profile"
+    },
+    "settings": {
+      "title": "Settings"
+    }
+  },
+  "edition": {
+    "issue": "No. {number} · The {theme}",
+    "doneTitle": "That's today's edition",
+    "doneBody": "Next issue drops at {dropTime} IST. Go call your mom, she misses you.",
+    "about": "About",
+    "interests": "Into",
+    "job": "Works as",
+    "verified": "Verified",
+    "photoOf": "Photo {index} of {total} of {name}",
+    "likeThisPhoto": "Like this photo of {name}",
+    "likeThisPrompt": "Like {name}'s answer: {prompt}"
+  },
+  "editionThemes": {
+    "romantic": "Romantic",
+    "wanderer": "Wanderer",
+    "foodie": "Foodie",
+    "night_owl": "Night Owl",
+    "bookworm": "Bookworm",
+    "homebody": "Homebody",
+    "adventurer": "Adventurer"
+  },
+  "actions": {
+    "pass": "Pass",
+    "super": "Super like",
+    "like": "Like",
+    "undo": "Undo last pass",
+    "previous": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "cancel": "Cancel",
+    "send": "Send",
+    "save": "Save",
+    "continue": "Continue"
+  },
+  "postcard": {
+    "title": "Send a postcard",
+    "likedPhoto": "You liked their photo",
+    "likedPrompt": "You liked their answer",
+    "noteLabel": "Add a line",
+    "notePlaceholder": "Say what made you stop scrolling…",
+    "counter": "{count} of {max} characters",
+    "tooLong": "Keep it under {max} characters. Postcards are small.",
+    "sendWithNote": "Send postcard",
+    "sendPlain": "Just like",
+    "nudge": "one line says more than a heart"
+  },
+  "likes": {
+    "likedYourPhoto": "liked your photo",
+    "likedYourPrompt": "liked your answer",
+    "likedYou": "liked you",
+    "likeBack": "Like back"
+  },
+  "match": {
+    "title": "It's a match!",
+    "greetings": "Greetings from {city}",
+    "sendMessage": "Send a message",
+    "keepDiscovering": "Keep discovering",
+    "postcardAlt": "Postcard with {a} and {b}"
+  },
+  "chat": {
+    "you": "You",
+    "read": "Read",
+    "sent": "Sent",
+    "replyingTo": "Replying to {name}",
+    "messageDeleted": "message deleted",
+    "pollLabel": "Icebreaker poll",
+    "votes": "{count} votes",
+    "voteFor": "Vote for {option}",
+    "youVoted": "You voted",
+    "suggestedReplies": "Suggested replies",
+    "unread": "{count} unread",
+    "newMatch": "New match, say hi properly"
+  },
+  "empty": {
+    "likesTitle": "No postcards yet",
+    "likesBody": "Good things take time. Like chai on a slow flame.",
+    "matchesTitle": "Your matches will live here",
+    "matchesBody": "Send a few thoughtful postcards from today's edition. Quality over quantity, always.",
+    "chatsTitle": "No conversations yet",
+    "chatsBody": "When you match, the chat starts itself. Bas, you just have to reply."
+  },
+  "styleguide": {
+    "title": "Datcha styleguide",
+    "intro": "Tokens and components that every screen is built from.",
+    "colours": "Colours",
+    "darkSurfaces": "Dark mode surfaces",
+    "type": "Type",
+    "displaySample": "Aarav, 27",
+    "uiSample": "Product designer · Bengaluru",
+    "handSample": "chai > coffee, fight me",
+    "buttons": "Buttons",
+    "inputs": "Inputs",
+    "inputLabel": "First name",
+    "inputPlaceholder": "What should we call you?",
+    "inputHint": "This is how you'll appear to people.",
+    "chips": "Chips",
+    "prompts": "Prompt card",
+    "carousel": "Photo carousel",
+    "editionCard": "Edition card",
+    "actionBar": "Action bar",
+    "composer": "Postcard composer",
+    "matchPostcard": "Match postcard",
+    "chat": "Chat",
+    "conversations": "Conversation rows",
+    "navigation": "Navigation",
+    "navigationNote": "BottomNav shows below 1024px, SideNav from 1024px. Both render live in the app shell.",
+    "overlays": "Sheet and toast",
+    "openSheet": "Open sheet",
+    "sheetTitle": "A little sheet",
+    "sheetBody": "Sheets slide up from the bottom on mobile for quick choices.",
+    "showToast": "Show toast",
+    "toastMessage": "Postcard sent. Fingers crossed!",
+    "skeletons": "Skeletons",
+    "emptyState": "Empty state",
+    "demoNotice": "Styleguide demo — nothing is sent.",
+    "sampleLabel": "Sample data for the styleguide"
+  },
+  "cities": {
+    "mumbai": "Mumbai",
+    "delhi": "Delhi",
+    "bengaluru": "Bengaluru",
+    "hyderabad": "Hyderabad",
+    "chennai": "Chennai",
+    "kolkata": "Kolkata",
+    "pune": "Pune",
+    "ahmedabad": "Ahmedabad",
+    "jaipur": "Jaipur",
+    "chandigarh": "Chandigarh",
+    "gurugram": "Gurugram",
+    "noida": "Noida",
+    "goa": "Goa",
+    "kochi": "Kochi",
+    "indore": "Indore",
+    "lucknow": "Lucknow"
+  },
+  "intentions": {
+    "long_term": "Long-term",
+    "long_term_open_short": "Long-term, open to short",
+    "figuring_out": "Figuring it out",
+    "friends_first": "Friends first"
+  }
+}

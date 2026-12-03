@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Datcha
 
-## Getting Started
+> More than just a match.
 
-First, run the development server:
+An 18+ dating app for urban Indian adults that feels like a magazine, not a slot machine:
+**Daily Editions** (a small batch of profiles each evening), **Postcard likes** (like a specific
+photo or answer, with one line) and **chats that start themselves** (an icebreaker poll plus
+suggested replies).
+
+Stack: Next.js 16 (App Router, Cache Components), TypeScript strict, Tailwind CSS v4 + shadcn/ui
+(Radix), Zod, Supabase (from Phase 2). See [DECISIONS.md](DECISIONS.md) and [CHECKLIST.md](CHECKLIST.md).
+
+## Setup
+
+Requires Node 20+ and pnpm 10.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local
+pnpm dev            # http://localhost:3000, styleguide at /styleguide
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks (run at the end of every phase):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm typecheck
+pnpm lint
+pnpm build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Needed from | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Phase 1 | Canonical URL for metadata/OG/sitemap. Defaults to localhost, or the Vercel production URL. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Phase 2 | Not used yet. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Phase 2 | Not used yet. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Phase 3 | Server-only. Not used yet. |
 
-To learn more about Next.js, take a look at the following resources:
+## Where things live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/(public)` landing + `/styleguide`, `app/(auth)` sign-in, `app/(app)` the signed-in shell
+- `components/ui` design-system components (all shown on `/styleguide`)
+- `config/product.ts` business rules (edition size, drop time, note length, limits)
+- `messages/en.json` every UI string, read through `t()` from `lib/i18n.ts`
+- `features/*` per-feature actions, queries and Zod schemas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Status
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Phase 1 of 7 is done. There is **no backend yet**: sign-in, profiles, editions, likes and chat aren't
+live. App pages show an honest "opens in Phase N" state rather than fake data.

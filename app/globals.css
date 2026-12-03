@@ -1,26 +1,166 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Datcha design tokens.
+ * Brand palette is fixed (see DECISIONS.md for the AA-contrast notes).
+ * No gradients, no neon, no purple.
+ */
+@theme {
+  /* Brand palette */
+  --color-ivory: #f8f4ed;
+  --color-cream: #fffdf9;
+  --color-terracotta: #c76e52;
+  --color-terracotta-700: #a85a41; /* filled buttons with text: 5.0:1 on white */
+  --color-terracotta-300: #d98a6f; /* terracotta on dark surfaces */
+  --color-burgundy: #642d3a;
+  --color-olive: #69745a;
+  --color-olive-700: #5c664e;
+  --color-peach: #f0c7ae;
+  --color-champagne: #e6d4b8;
+  --color-espresso: #352720;
+  --color-espresso-500: #6e5d51; /* muted text: 6.2:1 on cream */
+  --color-night: #211c1a;
+  --color-night-surface: #291d22;
+  --color-night-raised: #302b28;
+  --color-sand: #b9a893; /* muted text on night: 7.3:1 */
+
+  /* Type */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+
+  /* Shape */
+  --radius-card: 22px;
+  --shadow-warm: 0 10px 30px rgba(53, 39, 32, 0.12);
+  --shadow-warm-sm: 0 4px 14px rgba(53, 39, 32, 0.1);
+
+  /* Motion: 200–350ms ease-out */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 260ms;
+  --duration-slow: 350ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-strong: var(--strong);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.875rem;
+  --background: var(--color-ivory);
+  --foreground: var(--color-espresso);
+  --card: var(--color-cream);
+  --card-foreground: var(--color-espresso);
+  --popover: var(--color-cream);
+  --popover-foreground: var(--color-espresso);
+  --raised: var(--color-cream);
+  --primary: var(--color-terracotta-700);
+  --primary-foreground: var(--color-cream);
+  --secondary: var(--color-olive-700);
+  --secondary-foreground: var(--color-cream);
+  --strong: var(--color-burgundy);
+  --muted: color-mix(in srgb, var(--color-champagne) 45%, var(--color-ivory));
+  --muted-foreground: var(--color-espresso-500);
+  --accent: var(--color-peach);
+  --accent-foreground: var(--color-espresso);
+  --destructive: #a63d2f;
+  --border: var(--color-champagne);
+  --input: var(--color-champagne);
+  --ring: var(--color-terracotta);
+}
+
+.dark {
+  --background: var(--color-night);
+  --foreground: var(--color-ivory);
+  --card: var(--color-night-surface);
+  --card-foreground: var(--color-ivory);
+  --popover: var(--color-night-raised);
+  --popover-foreground: var(--color-ivory);
+  --raised: var(--color-night-raised);
+  --primary: var(--color-terracotta-300);
+  --primary-foreground: var(--color-night);
+  --secondary: var(--color-champagne);
+  --secondary-foreground: var(--color-night);
+  --strong: var(--color-peach);
+  --muted: var(--color-night-raised);
+  --muted-foreground: var(--color-sand);
+  --accent: var(--color-night-raised);
+  --accent-foreground: var(--color-peach);
+  --destructive: #e08a7a;
+  --border: color-mix(in srgb, var(--color-champagne) 18%, transparent);
+  --input: color-mix(in srgb, var(--color-champagne) 24%, transparent);
+  --ring: var(--color-terracotta-300);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-peach);
+    color: var(--color-espresso);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hide scrollbars on horizontal carousels while keeping them scrollable */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respect prefers-reduced-motion everywhere, including tw-animate-css and Framer Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
