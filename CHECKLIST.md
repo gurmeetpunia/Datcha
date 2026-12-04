@@ -26,7 +26,6 @@ Not done in Phase 1, on purpose:
 
 ## Phase 2: Auth, onboarding, photos, profile editor, preview
 Built and checked end to end in a browser against the hosted Supabase project on 2026-12-04.
-Items still marked (unverified) haven't been run yet.
 
 - [x] Supabase clients (`lib/supabase/{server,client,middleware}.ts`), `lib/auth.ts` current-user helper
 - [x] `proxy.ts`: refreshes the session; signed out → `/auth?next=…`; not onboarded → `/onboarding`;
@@ -44,8 +43,8 @@ Items still marked (unverified) haven't been run yet.
       browser: "not configured" state without env; with a placeholder env, Zod error for a bad email,
       friendly error when Supabase is unreachable, typed email kept. Verified on the hosted project:
       sign-in by the default link email lands on `/onboarding/name`. Google sign-in verified too: it
-      links to the same account when the Gmail matches. (Unverified: the 6-digit code, which needs
-      custom SMTP for the template)
+      links to the same account when the Gmail matches. With custom SMTP (Resend) and the
+      Datcha template, the 6-digit code arrives and signs in too
 - [x] `/onboarding`: six static routes + `/onboarding/preview`, progress bar, back links, resumes at
       the first incomplete step, skipping ahead is redirected back, 18+ checked in Zod (IST) + Postgres.
       Verified: under-18 rejected, every step saves, preview shows the right age, publish → `/discover`,
