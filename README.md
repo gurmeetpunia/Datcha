@@ -24,6 +24,7 @@ pnpm exec supabase login
 pnpm exec supabase link --project-ref <your-project-ref>
 pnpm db:push                        # applies supabase/migrations (CLI v3 needs --remote)
 pnpm db:types:remote                # regenerates types/database.ts
+pnpm db:seed:remote                 # optional: 20 sample profiles (undo: db:seed:remove:remote)
 pnpm dev
 ```
 
@@ -50,7 +51,8 @@ Checks (run at the end of every phase):
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm build
-pnpm db:test                        # pgTAP, needs the local stack
+pnpm db:test                        # pgTAP on the local stack (needs Docker)
+pnpm db:test:remote --yes           # the same tests on the hosted project, fully rolled back
 ```
 
 ## Environment variables
@@ -76,7 +78,8 @@ pnpm db:test                        # pgTAP, needs the local stack
 
 ## Status
 
-Phases 1–2 of 7 are built and checked against a hosted Supabase project: email sign-in (link),
-all onboarding steps, photo upload/reorder, publish, and editing/pausing on `/me`. Google sign-in
-and the pgTAP tests pass too (see CHECKLIST.md). `types/database.ts` is generated.
-Discover, likes, matches and chat open in Phases 4–5.
+Phases 1–3 of 7 are built and checked against a hosted Supabase project. Phase 2: sign-in (email
+code or link, Google), onboarding, photos, publishing and the profile editor. Phase 3: the database
+behind everything else (editions, likes, matching, chat, blocking, reports, rate limits, account
+deletion), with 40 passing pgTAP tests and 20 sample profiles. Discover, Likes, Matches and Chat
+are wired to it in Phases 4–5. See CHECKLIST.md. `types/database.ts` is generated.

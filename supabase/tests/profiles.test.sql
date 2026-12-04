@@ -1,5 +1,5 @@
 -- pgTAP: Phase 2 guarantees for profiles and photos.
--- Run with: pnpm db:test (needs the local Supabase stack).
+-- Run locally with `pnpm db:test`, or on a hosted project with `pnpm db:test:remote` (rolled back).
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(6);

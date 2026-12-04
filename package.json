@@ -13,7 +13,11 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > types/database.ts",
     "db:types:remote": "supabase gen types typescript --remote > types/database.ts",
-    "db:push": "supabase db push --remote"
+    "db:push": "supabase db push --remote",
+    "db:test:remote": "node scripts/db-test-remote.mjs",
+    "db:seed:remote": "supabase db query --remote -f supabase/seed.sql",
+    "db:seed:remove:remote": "supabase db query --remote -f supabase/seed-remove.sql",
+    "seed:photos": "node scripts/generate-seed-photos.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

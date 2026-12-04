@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" role="img" aria-label="Illustrated placeholder for sample profile Leela">
+  <rect width="1200" height="1500" fill="#642D3A"/>
+  <circle cx="150" cy="150" r="48" fill="#F0C7AE"/>
+  <circle cx="375" cy="150" r="62" fill="#C76E52"/>
+  <circle cx="600" cy="150" r="76" fill="#C76E52"/>
+  <circle cx="825" cy="150" r="34" fill="#F0C7AE"/>
+  <circle cx="1050" cy="150" r="48" fill="#C76E52"/>
+  <circle cx="150" cy="330" r="62" fill="#C76E52"/>
+  <circle cx="375" cy="330" r="76" fill="#C76E52"/>
+  <circle cx="600" cy="330" r="34" fill="#F0C7AE"/>
+  <circle cx="825" cy="330" r="48" fill="#C76E52"/>
+  <circle cx="1050" cy="330" r="62" fill="#C76E52"/>
+  <circle cx="150" cy="510" r="76" fill="#C76E52"/>
+  <circle cx="375" cy="510" r="34" fill="#F0C7AE"/>
+  <circle cx="600" cy="510" r="48" fill="#C76E52"/>
+  <circle cx="825" cy="510" r="62" fill="#C76E52"/>
+  <circle cx="1050" cy="510" r="76" fill="#F0C7AE"/>
+  <circle cx="150" cy="690" r="34" fill="#F0C7AE"/>
+  <circle cx="375" cy="690" r="48" fill="#C76E52"/>
+  <circle cx="600" cy="690" r="62" fill="#C76E52"/>
+  <circle cx="825" cy="690" r="76" fill="#F0C7AE"/>
+  <circle cx="1050" cy="690" r="34" fill="#C76E52"/>
+  <circle cx="150" cy="870" r="48" fill="#C76E52"/>
+  <circle cx="375" cy="870" r="62" fill="#C76E52"/>
+  <circle cx="600" cy="870" r="76" fill="#F0C7AE"/>
+  <circle cx="825" cy="870" r="34" fill="#C76E52"/>
+  <circle cx="1050" cy="870" r="48" fill="#C76E52"/>
+  <circle cx="150" cy="1050" r="62" fill="#C76E52"/>
+  <circle cx="375" cy="1050" r="76" fill="#F0C7AE"/>
+  <circle cx="600" cy="1050" r="34" fill="#C76E52"/>
+  <circle cx="825" cy="1050" r="48" fill="#C76E52"/>
+  <circle cx="1050" cy="1050" r="62" fill="#F0C7AE"/>
+  <circle cx="150" cy="1230" r="76" fill="#F0C7AE"/>
+  <circle cx="375" cy="1230" r="34" fill="#C76E52"/>
+  <circle cx="600" cy="1230" r="48" fill="#C76E52"/>
+  <circle cx="825" cy="1230" r="62" fill="#F0C7AE"/>
+  <circle cx="1050" cy="1230" r="76" fill="#C76E52"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#FFFDF9">
+    <rect x="60" y="1340" width="1080" height="100" rx="50" fill="#000" fill-opacity="0.28"/>
+    <text x="600" y="1405" font-size="44" text-anchor="middle" letter-spacing="2">Sample profile · Leela</text>
+  </g>
+</svg>

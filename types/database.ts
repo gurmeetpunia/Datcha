@@ -39,6 +39,125 @@ export type Database = {
   }
   public: {
     Tables: {
+      blocks: {
+        Row: {
+          blocked: string
+          blocker: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked: string
+          blocker?: string
+          created_at?: string
+        }
+        Update: {
+          blocked?: string
+          blocker?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blocks_blocked_fkey"
+            columns: ["blocked"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocks_blocked_fkey"
+            columns: ["blocked"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocks_blocker_fkey"
+            columns: ["blocker"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocks_blocker_fkey"
+            columns: ["blocker"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      editions: {
+        Row: {
+          created_at: string
+          date: string
+          issue_number: number
+          profile_ids: string[]
+          served_at: string | null
+          theme: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          date: string
+          issue_number: number
+          profile_ids: string[]
+          served_at?: string | null
+          theme: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          issue_number?: number
+          profile_ids?: string[]
+          served_at?: string | null
+          theme?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "editions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "editions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      icebreakers: {
+        Row: {
+          id: number
+          is_active: boolean
+          options: string[]
+          question: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          is_active?: boolean
+          options: string[]
+          question: string
+          slug: string
+        }
+        Update: {
+          id?: never
+          is_active?: boolean
+          options?: string[]
+          question?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       interests: {
         Row: {
           category: string
@@ -60,6 +179,292 @@ export type Database = {
           slug?: string
         }
         Relationships: []
+      }
+      matches: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string | null
+          status: Database["public"]["Enums"]["match_status"]
+          updated_at: string
+          user_a: string | null
+          user_b: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          status?: Database["public"]["Enums"]["match_status"]
+          updated_at?: string
+          user_a?: string | null
+          user_b?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          status?: Database["public"]["Enums"]["match_status"]
+          updated_at?: string
+          user_a?: string | null
+          user_b?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matches_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matches_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matches_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matches_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      message_reactions: {
+        Row: {
+          created_at: string
+          emoji: string
+          message_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          emoji: string
+          message_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          emoji?: string
+          message_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_reactions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_reactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_reactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string | null
+          created_at: string
+          deleted_at: string | null
+          id: string
+          kind: Database["public"]["Enums"]["message_kind"]
+          match_id: string
+          media_path: string | null
+          meta: NonNullable<Json>
+          poll_options: string[] | null
+          read_at: string | null
+          reply_to: string | null
+          sender: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["message_kind"]
+          match_id: string
+          media_path?: string | null
+          meta?: NonNullable<Json>
+          poll_options?: string[] | null
+          read_at?: string | null
+          reply_to?: string | null
+          sender?: string | null
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["message_kind"]
+          match_id?: string
+          media_path?: string | null
+          meta?: NonNullable<Json>
+          poll_options?: string[] | null
+          read_at?: string | null
+          reply_to?: string | null
+          sender?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_reply_to_fkey"
+            columns: ["reply_to"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_fkey"
+            columns: ["sender"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_fkey"
+            columns: ["sender"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          actor: string | null
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          match_id: string | null
+          payload: NonNullable<Json>
+          read_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          id?: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          match_id?: string | null
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          user_id: string
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["notification_kind"]
+          match_id?: string | null
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_actor_fkey"
+            columns: ["actor"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_actor_fkey"
+            columns: ["actor"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pass_undos: {
+        Row: {
+          created_at: string
+          date: string
+          target: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          date: string
+          target: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          target?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pass_undos_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pass_undos_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       photos: {
         Row: {
@@ -96,6 +501,57 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "photos_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      poll_votes: {
+        Row: {
+          created_at: string
+          message_id: string
+          option_index: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          message_id: string
+          option_index: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: string
+          option_index?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "poll_votes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "poll_votes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -137,6 +593,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       profile_interests: {
@@ -166,6 +629,13 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_interests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -206,6 +676,13 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_prompts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -287,13 +764,265 @@ export type Database = {
         }
         Relationships: []
       }
+      reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          match_id: string | null
+          message_id: string | null
+          photo_id: string | null
+          reason: Database["public"]["Enums"]["report_reason"]
+          reporter: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          status: Database["public"]["Enums"]["report_status"]
+          target: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          match_id?: string | null
+          message_id?: string | null
+          photo_id?: string | null
+          reason: Database["public"]["Enums"]["report_reason"]
+          reporter?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: Database["public"]["Enums"]["report_status"]
+          target?: string | null
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          match_id?: string | null
+          message_id?: string | null
+          photo_id?: string | null
+          reason?: Database["public"]["Enums"]["report_reason"]
+          reporter?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: Database["public"]["Enums"]["report_status"]
+          target?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "photos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_fkey"
+            columns: ["reporter"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_fkey"
+            columns: ["reporter"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_target_fkey"
+            columns: ["target"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_target_fkey"
+            columns: ["target"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      swipes: {
+        Row: {
+          actor: string
+          created_at: string
+          kind: Database["public"]["Enums"]["swipe_kind"]
+          liked_item: Json | null
+          note: string | null
+          target: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          created_at?: string
+          kind: Database["public"]["Enums"]["swipe_kind"]
+          liked_item?: Json | null
+          note?: string | null
+          target: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          kind?: Database["public"]["Enums"]["swipe_kind"]
+          liked_item?: Json | null
+          note?: string | null
+          target?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "swipes_actor_fkey"
+            columns: ["actor"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "swipes_actor_fkey"
+            columns: ["actor"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "swipes_target_fkey"
+            columns: ["target"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "swipes_target_fkey"
+            columns: ["target"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
-      [_ in never]: never
+      public_profiles: {
+        Row: {
+          age: number | null
+          bio: string | null
+          city: string | null
+          first_name: string | null
+          gender: Database["public"]["Enums"]["gender"] | null
+          id: string | null
+          intention: Database["public"]["Enums"]["intention"] | null
+          interests: Json | null
+          is_seed: boolean | null
+          is_verified: boolean | null
+          job: string | null
+          photos: Json | null
+          prompts: Json | null
+          pronouns: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          age?: never
+          bio?: string | null
+          city?: string | null
+          first_name?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
+          id?: string | null
+          intention?: Database["public"]["Enums"]["intention"] | null
+          interests?: never
+          is_seed?: boolean | null
+          is_verified?: boolean | null
+          job?: string | null
+          photos?: never
+          prompts?: never
+          pronouns?: string | null
+        }
+        Update: {
+          age?: never
+          bio?: string | null
+          city?: string | null
+          first_name?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
+          id?: string | null
+          intention?: Database["public"]["Enums"]["intention"] | null
+          interests?: never
+          is_seed?: boolean | null
+          is_verified?: boolean | null
+          job?: string | null
+          photos?: never
+          prompts?: never
+          pronouns?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      block_user: { Args: { p_target: string }; Returns: undefined }
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: string }
+      delete_message: { Args: { p_message_id: string }; Returns: undefined }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_edition: {
+        Args: { p_date?: string }
+        Returns: {
+          age: number | null
+          bio: string | null
+          city: string | null
+          first_name: string | null
+          gender: Database["public"]["Enums"]["gender"] | null
+          id: string | null
+          intention: Database["public"]["Enums"]["intention"] | null
+          interests: Json | null
+          is_seed: boolean | null
+          is_verified: boolean | null
+          job: string | null
+          photos: Json | null
+          prompts: Json | null
+          pronouns: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "public_profiles"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      mark_messages_read: { Args: { p_match_id: string }; Returns: number }
       reorder_photos: { Args: { p_photo_ids: string[] }; Returns: undefined }
+      undo_last_pass: { Args: Record<PropertyKey, never>; Returns: string }
+      unmatch: { Args: { p_match_id: string }; Returns: undefined }
     }
     Enums: {
       gender: "woman" | "man" | "nonbinary"
@@ -302,7 +1031,19 @@ export type Database = {
         | "long_term_open_short"
         | "figuring_out"
         | "friends_first"
+      match_status: "active" | "unmatched" | "blocked"
+      message_kind: "text" | "image" | "poll" | "system"
+      notification_kind: "like" | "match" | "message"
       photo_status: "pending" | "approved" | "rejected"
+      report_reason:
+        | "fake_profile"
+        | "inappropriate_photos"
+        | "harassment"
+        | "spam"
+        | "underage"
+        | "other"
+      report_status: "open" | "actioned" | "dismissed"
+      swipe_kind: "like" | "super" | "pass"
       visibility: "visible" | "paused"
     }
     CompositeTypes: {
@@ -441,7 +1182,20 @@ export const Constants = {
         "figuring_out",
         "friends_first",
       ],
+      match_status: ["active", "unmatched", "blocked"],
+      message_kind: ["text", "image", "poll", "system"],
+      notification_kind: ["like", "match", "message"],
       photo_status: ["pending", "approved", "rejected"],
+      report_reason: [
+        "fake_profile",
+        "inappropriate_photos",
+        "harassment",
+        "spam",
+        "underage",
+        "other",
+      ],
+      report_status: ["open", "actioned", "dismissed"],
+      swipe_kind: ["like", "super", "pass"],
       visibility: ["visible", "paused"],
     },
   },

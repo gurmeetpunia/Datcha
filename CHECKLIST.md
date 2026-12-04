@@ -59,7 +59,42 @@ Built and checked end to end in a browser against the hosted Supabase project on
 - [x] `pnpm typecheck`, `pnpm lint`, `pnpm build` pass
 
 ## Phase 3: Database
-- [ ] Migrations, RLS on every table, triggers, RPCs, pgTAP tests, seed (20 `is_seed` profiles)
+Applied to the hosted project and tested there on 2026-12-05.
+
+- [x] Migration `20261204100000_social_core.sql`: swipes, matches, icebreakers, messages,
+      message_reactions, poll_votes, editions, pass_undos, blocks, reports, notifications. RLS on
+      every table (deny by default), column-level grants, helpers in a non-exposed `private` schema
+- [x] Swipe trigger: a like/super with a reciprocal like creates one ordered-pair match
+      (`on conflict do nothing`, advisory lock against races), an icebreaker poll and two
+      notifications; a one-sided like notifies the target; a pass never matches
+- [x] Swipe rules: only people from your last two editions or who liked you; the liked photo/prompt
+      must be theirs; note ≤140
+- [x] `get_edition(p_date)`: builds and stores today's edition (19:00 IST boundary), both sides'
+      preferences, excludes blocks, swiped, matched, paused, unfinished and photo-less profiles;
+      likers and same city first. Checked against the real account (rolled back): 8 sample profiles
+- [x] `public_profiles` view: age not birth date, approved photos, interests, prompts, `is_seed`;
+      rows gated by `can_view_profile`
+- [x] RPCs: `block_user`, `unmatch`, `undo_last_pass` (free once a day), `mark_messages_read`,
+      `delete_message` (soft), `delete_my_account` (messages become "message deleted")
+- [x] Rate limits in Postgres: 200 swipes/day, 60 messages/minute, 10 reports/day
+- [x] Storage: others read photos only when they may see the profile; private `chat-media` bucket
+      (`{match_id}/{uuid}.webp`) for members of an active match only
+- [x] Realtime publication: messages, reactions, poll votes, matches, notifications
+- [x] Seed: 20 `is_seed` profiles (`supabase/seed.sql`) that can't sign in, with illustrated
+      placeholder photos in `public/seed` (no real people); `supabase/seed-remove.sql` deletes them.
+      Seeded on the hosted project
+- [x] pgTAP `supabase/tests/social.test.sql` (34 tests): a stranger can't read or post in a chat, a
+      blocked user can't message, a pass never creates a match (minors: profiles test), plus editions,
+      like visibility, notes, rate limits, undo, blocking, account deletion and anon access.
+      40/40 pass on the hosted project via `pnpm db:test:remote` (rolled back, nothing kept)
+- [x] `types/database.ts` regenerated; `pnpm typecheck`, `pnpm lint`, `pnpm build` pass
+
+Not done in Phase 3, on purpose:
+- (note) The 200 swipes/day limit has no test (it needs 200 eligible profiles); it uses the same
+  trigger pattern as the tested message and report limits
+- (note) Reply chips for new matches are built from both profiles' prompts in Phase 5, not stored
+- (note) Account deletion removes Storage files from the app (Phase 6): Supabase blocks deleting
+  storage objects from SQL
 
 ## Phase 4: Discover, postcards, likes, matching
 - [ ] Editions via `get_edition`, swipe + buttons, undo, PostcardComposer wired, `/likes`, match overlay

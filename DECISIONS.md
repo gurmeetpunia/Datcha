@@ -97,3 +97,54 @@ browser). The code field stays for projects whose template includes `{{ .Token }
 `types/database.ts` is generated from the hosted project with `pnpm db:types:remote`
 (supersedes 009). Supabase CLI v3 targets the local stack by default, so remote commands pass
 `--remote`.
+
+## 019 · Social logic lives in Postgres, helpers in a `private` schema
+Matching, editions, blocking and limits are triggers and RPCs, so no client or server bug can skip
+them. Helpers used by policies (`can_view_profile`, `is_match_member`, …) live in `private`,
+which the API doesn't expose.
+
+## 020 · `public_profiles` is an owner-run view gated by `can_view_profile`
+A `security_invoker` view would hit owner-only RLS on `profiles` and show nothing. Instead the view
+runs as its owner with `security_barrier`, and every row must pass `private.can_view_profile()`:
+yourself; an active match; or, if they're visible, someone in your edition from today or yesterday
+or who liked you. Never across a block. Supabase's linter flags owner-run views; this one is the
+intended exception.
+
+## 021 · Editions are stored per edition day, which starts at 19:00 IST
+`private.edition_date()` maps any moment to its edition day (18:59 on the 5th belongs to the 4th).
+The edition is stored on first request so it doesn't change during the day. An empty result isn't
+stored, so a new user can still get one later that day once people join. `get_edition(p_date)`
+accepts today or yesterday, so a client crossing 19:00 doesn't break.
+
+## 022 · Swipes must come from an edition or a like
+You can only swipe on people from your last two editions or who liked you first, so profile ids
+can't be farmed through the API. The match trigger takes an advisory lock on the pair, so two people
+liking each other at the same moment still produce exactly one match.
+
+## 023 · Rate limits are BEFORE triggers
+Limits mirror `config/product.ts` via `private.setting_int()`. Postgres runs BEFORE triggers ahead
+of RLS checks, so a rate-limited user gets `rate_limited` even where RLS would also refuse.
+
+## 024 · Account deletion keeps the other side's thread intact
+`delete_my_account()` clears the content of the user's messages (shown as "message deleted"), closes
+their matches and deletes the auth user, which cascades to everything they own. `matches`,
+`messages.sender` and `reports` set the user to null instead of cascading, so the other person's
+history and any reports survive. Supabase blocks deleting Storage objects from SQL
+(`protect_objects_delete`), so the app deletes their files through the Storage API first (Phase 6).
+
+## 025 · Seed profiles use static illustrated photos
+The 20 seed profiles can't sign in (no password, `@datcha.invalid`). Their photos are generated SVG
+illustrations in `public/seed` (`pnpm seed:photos`), labelled "Sample profile", with no real
+people. Photo paths `seed/NN-K.svg` are allowed only for `is_seed` profiles; the app serves them
+from `/seed/` instead of signing a Storage URL. `supabase/seed-remove.sql` deletes all of them.
+
+## 026 · pgTAP on a hosted project without Docker
+`pnpm db:test:remote` (`scripts/db-test-remote.mjs`) splits each test file into statements and runs
+them in a temporary function, inside a block that always raises, so every change rolls back. The
+TAP output is kept in a PL/pgSQL variable and returned as rows. The same files still run with
+`pnpm db:test` on the local stack.
+
+## 027 · Icebreakers are a catalogue with slugs
+The auto poll is picked from `icebreakers` and copied into the match's first message, with its slug
+in `meta` so the app can translate it later. The three reply chips are derived from both profiles'
+prompts when the chat renders (Phase 5) rather than stored.
