@@ -28,7 +28,7 @@ export async function sendOtp(_prev: AuthState, formData: FormData): Promise<Aut
   if (!parsed.success) return { ok: false, email: raw, fieldErrors: { email: [parsed.error.issues[0]?.message ?? ""] } };
 
   const supabase = await createClient();
-  const next = safeNextPath(String(formData.get("next") ?? ""), "/onboarding");
+  const next = safeNextPath(String(formData.get("next") ?? ""), "/discover");
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data,
     options: {
@@ -65,7 +65,7 @@ export async function verifyOtp(_prev: AuthState, formData: FormData): Promise<A
   });
   if (error) return { ok: false, email, fieldErrors: { token: [t("auth.codeWrong")] } };
 
-  redirect(safeNextPath(String(formData.get("next") ?? ""), "/onboarding"));
+  redirect(safeNextPath(String(formData.get("next") ?? ""), "/discover"));
 }
 
 async function requestOrigin(): Promise<string> {
@@ -79,7 +79,7 @@ async function requestOrigin(): Promise<string> {
 export async function signInWithGoogle(formData: FormData): Promise<void> {
   if (!getPublicEnv()) redirect("/auth?error=not_configured");
   const supabase = await createClient();
-  const next = safeNextPath(String(formData.get("next") ?? ""), "/onboarding");
+  const next = safeNextPath(String(formData.get("next") ?? ""), "/discover");
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}` },

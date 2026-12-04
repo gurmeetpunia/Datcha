@@ -43,8 +43,9 @@ Items still marked (unverified) haven't been run yet.
 - [x] `/auth`: email → 6-digit code → session; Google via OAuth + `/auth/callback`. Verified in a
       browser: "not configured" state without env; with a placeholder env, Zod error for a bad email,
       friendly error when Supabase is unreachable, typed email kept. Verified on the hosted project:
-      sign-in by the default link email lands on `/onboarding/name`. (Unverified: Google, and the
-      6-digit code, which needs custom SMTP for the template)
+      sign-in by the default link email lands on `/onboarding/name`. Google sign-in verified too: it
+      links to the same account when the Gmail matches. (Unverified: the 6-digit code, which needs
+      custom SMTP for the template)
 - [x] `/onboarding`: six static routes + `/onboarding/preview`, progress bar, back links, resumes at
       the first incomplete step, skipping ahead is redirected back, 18+ checked in Zod (IST) + Postgres.
       Verified: under-18 rejected, every step saves, preview shows the right age, publish → `/discover`,

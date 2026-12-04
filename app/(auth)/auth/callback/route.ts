@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
-  const next = safeNextPath(url.searchParams.get("next"), "/onboarding");
+  const next = safeNextPath(url.searchParams.get("next"), "/discover");
   const fail = NextResponse.redirect(new URL("/auth?error=callback", url.origin));
 
   if (!getPublicEnv()) return fail;

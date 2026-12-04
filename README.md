@@ -33,7 +33,9 @@ Then, in the Supabase dashboard:
 2. Optional: with custom SMTP set up, paste `supabase/templates/magic_link.html` into
    **Emails → Templates → Magic Link** (and **Confirm signup**) so the email carries a 6-digit code.
    Without SMTP, Supabase sends its default link email, which also works (open it in the same browser).
-3. **Authentication → Sign In / Providers → Google**: add your Google OAuth client ID and secret.
+3. **Authentication → Sign In / Providers → Google**: add the client ID and secret of a Google Cloud
+   OAuth "Web application" client whose redirect URI is `https://<project-ref>.supabase.co/auth/v1/callback`
+   (while the consent screen is in Testing, add yourself as a test user).
 
 **B. Local Supabase stack** (needs Docker Desktop)
 
@@ -76,5 +78,5 @@ pnpm db:test                        # pgTAP, needs the local stack
 
 Phases 1–2 of 7 are built and checked against a hosted Supabase project: email sign-in (link),
 all onboarding steps, photo upload/reorder, publish, and editing/pausing on `/me`. Google sign-in
-and the pgTAP tests haven't been run yet (see CHECKLIST.md). `types/database.ts` is generated.
+and the pgTAP tests pass too (see CHECKLIST.md). `types/database.ts` is generated.
 Discover, likes, matches and chat open in Phases 4–5.
