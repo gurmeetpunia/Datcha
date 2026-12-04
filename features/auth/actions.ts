@@ -28,9 +28,15 @@ export async function sendOtp(_prev: AuthState, formData: FormData): Promise<Aut
   if (!parsed.success) return { ok: false, email: raw, fieldErrors: { email: [parsed.error.issues[0]?.message ?? ""] } };
 
   const supabase = await createClient();
+  const next = safeNextPath(String(formData.get("next") ?? ""), "/onboarding");
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data,
-    options: { shouldCreateUser: true },
+    options: {
+      shouldCreateUser: true,
+      // The email carries a 6-digit code (supabase/templates/magic_link.html). If a project still
+      // uses Supabase's default link template, the link lands on /auth/callback and works too.
+      emailRedirectTo: `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}`,
+    },
   });
   if (error) {
     return {

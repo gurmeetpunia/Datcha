@@ -22,17 +22,18 @@ pnpm install
 cp .env.example .env.local          # paste the project URL + anon key
 pnpm exec supabase login
 pnpm exec supabase link --project-ref <your-project-ref>
-pnpm exec supabase db push          # applies supabase/migrations
+pnpm db:push                        # applies supabase/migrations (CLI v3 needs --remote)
 pnpm db:types:remote                # regenerates types/database.ts
 pnpm dev
 ```
 
 Then, in the Supabase dashboard:
-1. **Authentication → Email templates → Magic Link** (and **Confirm signup**): paste
-   `supabase/templates/magic_link.html`, so the email carries the 6-digit code.
-2. **Authentication → URL configuration**: add `http://localhost:3000/auth/callback` and your
-   production `/auth/callback` URL to the redirect allow-list.
-3. **Authentication → Providers → Google**: add your Google OAuth client ID and secret.
+1. **Authentication → URL Configuration**: set Site URL to your app's URL and add
+   `http://localhost:3000/**` plus your production URL + `/**` to Redirect URLs.
+2. Optional: with custom SMTP set up, paste `supabase/templates/magic_link.html` into
+   **Emails → Templates → Magic Link** (and **Confirm signup**) so the email carries a 6-digit code.
+   Without SMTP, Supabase sends its default link email, which also works (open it in the same browser).
+3. **Authentication → Sign In / Providers → Google**: add your Google OAuth client ID and secret.
 
 **B. Local Supabase stack** (needs Docker Desktop)
 
@@ -73,7 +74,7 @@ pnpm db:test                        # pgTAP, needs the local stack
 
 ## Status
 
-Phases 1–2 of 7 are built. **No live Supabase project is connected yet**, so sign-in, onboarding and
-the profile editor have only been checked as far as they work without one (see CHECKLIST.md).
-`types/database.ts` is hand-written to match the migration until it can be generated.
+Phases 1–2 of 7 are built and checked against a hosted Supabase project: email sign-in (link),
+all onboarding steps, photo upload/reorder, publish, and editing/pausing on `/me`. Google sign-in
+and the pgTAP tests haven't been run yet (see CHECKLIST.md). `types/database.ts` is generated.
 Discover, likes, matches and chat open in Phases 4–5.

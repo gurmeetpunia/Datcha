@@ -25,9 +25,8 @@ Not done in Phase 1, on purpose:
 - (note) No automated tests yet; component a11y only checked by hand (Lighthouse/axe pass in Phase 7)
 
 ## Phase 2: Auth, onboarding, photos, profile editor, preview
-Built, and checked as far as possible **without a Supabase project** (none was available: no
-Docker, no credentials). Items marked (unverified) have been type-checked and built, but have not
-run against a real database or auth server.
+Built and checked end to end in a browser against the hosted Supabase project on 2026-12-04.
+Items still marked (unverified) haven't been run yet.
 
 - [x] Supabase clients (`lib/supabase/{server,client,middleware}.ts`), `lib/auth.ts` current-user helper
 - [x] `proxy.ts`: refreshes the session; signed out → `/auth?next=…`; not onboarded → `/onboarding`;
@@ -36,28 +35,28 @@ run against a real database or auth server.
 - [x] Migration `20261203100000_profiles_onboarding.sql`: enums, profiles (18+ CHECK), preferences,
       photos (one-primary partial index, 6 max, path must be under own folder), interests + prompts
       catalogues (seeded), join tables, `reorder_photos`, `complete_onboarding`, RLS on every table,
-      column grants, private `photos` bucket with owner-only storage policies (unverified: not applied
-      to a database yet)
+      column grants, private `photos` bucket with owner-only storage policies. Applied to the hosted project
 - [x] pgTAP `supabase/tests/profiles.test.sql`: signup creates profile, minor rejected, owner-only
       reads, no self-verify, foreign photo path rejected, onboarding can't complete early (unverified:
-      not run, needs `pnpm db:start`)
-- [x] `types/database.ts` hand-written in generator shape (regenerate with `pnpm db:types`)
+      not run yet; needs the local stack or an OK to run against the hosted project)
+- [x] `types/database.ts` generated from the hosted project (`pnpm db:types:remote`)
 - [x] `/auth`: email → 6-digit code → session; Google via OAuth + `/auth/callback`. Verified in a
       browser: "not configured" state without env; with a placeholder env, Zod error for a bad email,
-      friendly error when Supabase is unreachable, typed email kept. (Unverified: real OTP email and
-      Google round trip)
+      friendly error when Supabase is unreachable, typed email kept. Verified on the hosted project:
+      sign-in by the default link email lands on `/onboarding/name`. (Unverified: Google, and the
+      6-digit code, which needs custom SMTP for the template)
 - [x] `/onboarding`: six static routes + `/onboarding/preview`, progress bar, back links, resumes at
-      the first incomplete step, skipping ahead is redirected back, 18+ checked in Zod (IST) + Postgres
-      (unverified: needs a signed-in session)
+      the first incomplete step, skipping ahead is redirected back, 18+ checked in Zod (IST) + Postgres.
+      Verified: under-18 rejected, every step saves, preview shows the right age, publish → `/discover`,
+      `/onboarding/*` → `/me` once published
 - [x] Photos: browser resize to 1600px → WebP ≤4 MB (EXIF/GPS stripped), jpg/png/webp only, direct
       upload to private bucket, register via Server Action (orphan cleanup on failure), reorder /
-      make main / remove with keyboard-accessible buttons, published profiles keep ≥3 (unverified)
+      make main / remove with keyboard-accessible buttons, published profiles keep ≥3. Verified: 3 uploads,
+      make main, removal blocked at 3
 - [x] `/me`: the profile rendered as an EditionCard, per-section edit sheets reusing the onboarding
-      forms, visibility toggle (visible / paused), sign out; `/me/preview` read-only preview (unverified)
+      forms, visibility toggle (visible / paused), sign out; `/me/preview` read-only preview. Verified:
+      name edit saves, pause persists across reload; fixed a horizontal overflow from the edit chips
 - [x] `pnpm typecheck`, `pnpm lint`, `pnpm build` pass
-
-To verify Phase 2 end to end, connect a Supabase project (README → Setup) and walk through: sign up
-by email code, all six steps, upload/reorder/delete photos, publish, edit on `/me`, pause.
 
 ## Phase 3: Database
 - [ ] Migrations, RLS on every table, triggers, RPCs, pgTAP tests, seed (20 `is_seed` profiles)

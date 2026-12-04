@@ -112,6 +112,7 @@ export function AuthForm() {
           className="flex flex-col gap-3"
           noValidate
         >
+          <input type="hidden" name="next" value={next} />
           <Label htmlFor="email">{t("auth.emailLabel")}</Label>
           <Input
             id="email"

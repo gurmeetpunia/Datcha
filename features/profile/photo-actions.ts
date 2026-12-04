@@ -57,7 +57,7 @@ export async function deletePhoto(input: { photoId: string }): Promise<ActionSta
   if (isOnboarded(user)) {
     const { count } = await supabase.from("photos").select("id", { count: "exact", head: true }).eq("user_id", user.id);
     if ((count ?? 0) <= product.profile.photos.min) {
-      return { ok: false, message: t("errors.photosMin", { min: product.profile.photos.min }) };
+      return { ok: false, message: t("errors.photosKeepMin", { min: product.profile.photos.min }) };
     }
   }
 

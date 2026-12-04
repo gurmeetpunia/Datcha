@@ -46,7 +46,7 @@ export function MeEditor({ data }: { data: MeEditorData }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <nav aria-label={t("profile.edit")} className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
+      <nav aria-label={t("profile.edit")} className="scrollbar-none relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
         {SECTIONS.map((section) => (
           <button
             key={section.id}

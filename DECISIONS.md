@@ -86,3 +86,14 @@ a dev dependency so `pnpm db:*` scripts work without a global install.
 ## 016 · React 19 form resets
 React resets a `<form action>` after the action runs. Actions return the submitted values in
 `ActionState.values` and fields use them as `defaultValue`, so a failed submit doesn't wipe input.
+
+## 017 · Email sign-in works with links and codes
+Supabase only lets you edit email templates once custom SMTP is set up, so the default email
+carries a link, not a code. `sendOtp` sets `emailRedirectTo` to `/auth/callback`, which accepts
+`?code=` (PKCE: must open in the same browser) and `?token_hash=&type=` (custom templates, any
+browser). The code field stays for projects whose template includes `{{ .Token }}`.
+
+## 018 · Database types are generated
+`types/database.ts` is generated from the hosted project with `pnpm db:types:remote`
+(supersedes 009). Supabase CLI v3 targets the local stack by default, so remote commands pass
+`--remote`.
