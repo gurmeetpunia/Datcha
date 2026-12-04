@@ -103,7 +103,7 @@ Matching, editions, blocking and limits are triggers and RPCs, so no client or s
 them. Helpers used by policies (`can_view_profile`, `is_match_member`, …) live in `private`,
 which the API doesn't expose.
 
-## 020 · `public_profiles` is an owner-run view gated by `can_view_profile`
+## 020 · `public_profiles` is an owner-run view gated by `can_view_profile` (replaced by 033)
 A `security_invoker` view would hit owner-only RLS on `profiles` and show nothing. Instead the view
 runs as its owner with `security_barrier`, and every row must pass `private.can_view_profile()`:
 yourself; an active match; or, if they're visible, someone in your edition from today or yesterday
@@ -172,3 +172,13 @@ With one real account there's nobody to like you back. `supabase/seed-likes.sql`
 Aanya and Meera like every real onboarded user (a plain like, a note on your photo, a super like on
 an answer), after putting you in their edition so the database rules still hold. `seed-remove.sql`
 removes them with the rest of the sample data.
+
+## 033 · `public_profiles` runs with the caller's permissions
+Supabase's advisor flags owner-run views as critical, and rightly: in 020 one `where` clause was
+the only thing between any signed-in user and every profile, and a query Postgres couldn't narrow
+by id would check every onboarded profile. Now the view is `security_invoker` and reads from
+`private.public_profile_rows()`, which starts from `private.visible_profile_ids()`: you, your active
+matches, and (if visible) your edition from today or yesterday and people who liked you, never
+across a block. That list is small however many users there are. `can_view_profile()` is now the
+same list as a yes/no, so the view and the photo policies can't disagree. The columns are
+unchanged, so `get_edition` and the app didn't change; the view is now read-only in the types.

@@ -3,7 +3,7 @@
 -- (everything is rolled back). Test users live in Goa so seed profiles never interfere.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(34);
+select plan(37);
 
 -- A: man wanting women · B, C: women wanting men · D: woman wanting women (mismatch)
 -- E: paused woman · F: woman who hasn't finished onboarding
@@ -53,6 +53,10 @@ select set_config('test.b_prompt',
   (select id::text from public.prompts where slug = 'perfect-sunday'), true);
 
 select hasnt_column('public', 'public_profiles', 'birth_date', 'public_profiles never exposes a birth date');
+select ok(
+  (select 'security_invoker=true' = any (reloptions) from pg_class where oid = 'public.public_profiles'::regclass),
+  'public_profiles runs with the caller''s permissions, not its owner''s'
+);
 
 -- ── Editions ────────────────────────────────────────────────────────────────
 select set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
@@ -71,6 +75,12 @@ select is(
 select is(
   (select count(*)::int from public.public_profiles where id = 'a0000000-0000-4000-8000-000000000004'),
   0, 'profiles outside your edition stay hidden'
+);
+select results_eq(
+  $$ select id from public.public_profiles order by id $$,
+  $$ values ('a0000000-0000-4000-8000-000000000001'::uuid), ('a0000000-0000-4000-8000-000000000002'::uuid),
+            ('a0000000-0000-4000-8000-000000000003'::uuid) $$,
+  'reading the whole view returns only you and your edition'
 );
 
 -- ── Swipes ──────────────────────────────────────────────────────────────────
@@ -215,6 +225,7 @@ select is(
 
 set local role anon;
 select throws_ok($$ select * from public.public_profiles $$, '42501', null, 'signed-out visitors can''t read profiles');
+select throws_ok($$ select * from private.public_profile_rows() $$, '42501', null, 'signed-out visitors can''t call the profile function');
 
 -- ── Account deletion ────────────────────────────────────────────────────────
 set local role authenticated;

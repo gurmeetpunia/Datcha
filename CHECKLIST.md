@@ -116,6 +116,9 @@ Built and checked in a browser against the hosted project on 2026-12-05, at 390p
 - [x] `/matches`: grid of active matches with "New" badges, linking to the chat
 - [x] Dev data: `pnpm db:seed:likes:remote` makes three sample profiles like every real account
 - [x] Fix: app navs read the path inside Suspense, so dynamic routes like `/chats/[matchId]` build
+- [x] `public_profiles` rebuilt as a `security_invoker` view over `private.visible_profile_ids()`
+      (migration `20261205100000`). Supabase's critical "Security Definer View" finding is gone;
+      pgTAP 37/37 + 6/6 pass on the hosted project; Discover, Likes, Matches and photos re-checked
 - (note) "New" clears when the chat is opened, which arrives in Phase 5; `/chats/[matchId]` is a placeholder
 - (note) Matching, swipe limits and edition rules are enforced in Postgres and covered by the Phase 3
   pgTAP tests; the UI flows above were checked by hand, not by automated browser tests
