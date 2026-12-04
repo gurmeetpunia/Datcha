@@ -2,7 +2,7 @@
 -- Run locally with `pnpm db:test`, or on a hosted project with `pnpm db:test:remote` (rolled back).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(6);
+select plan(8);
 
 -- Two users. The auth trigger creates their profile + preferences rows.
 insert into auth.users (id, email) values
@@ -56,6 +56,11 @@ select throws_ok(
   'profile_incomplete',
   'onboarding cannot complete with an empty profile'
 );
+
+set local role anon;
+select throws_ok($$ select public.complete_onboarding() $$, '42501', null, 'signed-out visitors can''t call complete_onboarding');
+select throws_ok($$ select public.reorder_photos('{}') $$, '42501', null, 'signed-out visitors can''t call reorder_photos');
+reset role;
 
 select * from finish();
 rollback;
