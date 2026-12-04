@@ -3,7 +3,7 @@
 -- (everything is rolled back). Test users live in Goa so seed profiles never interfere.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(37);
+select plan(44);
 
 -- A: man wanting women · B, C: women wanting men · D: woman wanting women (mismatch)
 -- E: paused woman · F: woman who hasn't finished onboarding
@@ -191,6 +191,30 @@ select throws_ok(
   $$ insert into public.messages (match_id, body) values (current_setting('test.match')::uuid, 'one too many') $$,
   'P0001', 'rate_limited', 'messages are limited to 60 a minute'
 );
+
+-- ── Chat list ───────────────────────────────────────────────────────────────
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select results_eq(
+  $$ select unread, is_new from public.list_conversations() $$,
+  $$ values (60, true) $$,
+  'the chat list counts the other person''s unread messages and flags a new match'
+);
+select ok(public.mark_messages_read(current_setting('test.match')::uuid) >= 60, 'opening the chat marks their messages read');
+select is((select unread from public.list_conversations()), 0, 'nothing is unread after reading');
+
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000003","role":"authenticated"}', true);
+select is((select count(*)::int from public.list_conversations()), 0, 'nobody else sees the conversation');
+select ok(
+  not private.is_match_topic_member('match:' || current_setting('test.match')),
+  'nobody else can join the chat''s typing and presence channel'
+);
+
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select ok(
+  private.is_match_topic_member('match:' || current_setting('test.match')),
+  'match members can join their chat channel'
+);
+select ok(not private.is_match_topic_member('match:not-a-uuid'), 'malformed channel names are refused');
 
 select set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 do $$

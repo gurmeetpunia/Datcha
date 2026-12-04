@@ -50,3 +50,48 @@ export function editionDate(now: Date = new Date()): string {
 export function editionStartsAt(date: string): string {
   return `${date}T${product.edition.dropTime}:00+05:30`;
 }
+
+const zone = product.edition.timeZone;
+
+/** "9:41 pm" in the product time zone. */
+export function chatTime(iso: string): string {
+  return new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: zone })
+    .format(new Date(iso))
+    .toLowerCase();
+}
+
+/** The calendar day (YYYY-MM-DD, IST) a message belongs to, for day separators. */
+export function chatDay(iso: string): string {
+  return todayInProductZone(new Date(iso));
+}
+
+/** Days between two YYYY-MM-DD dates (b - a). */
+function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+}
+
+/** "Today", "Yesterday", "Tue, 3 Dec" or "3 Dec 2025" for a day separator. */
+export function chatDayLabel(day: string, labels: { today: string; yesterday: string }, now: Date = new Date()): string {
+  const diff = daysBetween(day, todayInProductZone(now));
+  if (diff === 0) return labels.today;
+  if (diff === 1) return labels.yesterday;
+  const date = new Date(`${day}T12:00:00Z`);
+  const sameYear = day.slice(0, 4) === todayInProductZone(now).slice(0, 4);
+  return new Intl.DateTimeFormat("en-IN", {
+    weekday: diff < 7 ? "short" : undefined,
+    day: "numeric",
+    month: "short",
+    year: sameYear ? undefined : "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+/** Chat list time: "9:41 pm" today, "Tue" this week, otherwise "3 Dec". */
+export function conversationTime(iso: string, now: Date = new Date()): string {
+  const diff = daysBetween(chatDay(iso), todayInProductZone(now));
+  if (diff === 0) return chatTime(iso);
+  return new Intl.DateTimeFormat("en-IN", {
+    ...(diff < 7 ? { weekday: "short" as const } : { day: "numeric" as const, month: "short" as const }),
+    timeZone: zone,
+  }).format(new Date(iso));
+}

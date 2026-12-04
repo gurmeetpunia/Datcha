@@ -182,3 +182,24 @@ matches, and (if visible) your edition from today or yesterday and people who li
 across a block. That list is small however many users there are. `can_view_profile()` is now the
 same list as a yes/no, so the view and the photo policies can't disagree. The columns are
 unchanged, so `get_edition` and the app didn't change; the view is now read-only in the types.
+
+## 034 · The chat list is one database function
+`list_conversations()` returns each active match with its latest message, your unread count and the
+"new" flag in one query. It's `security invoker`, so the tables' RLS still decides what you see.
+
+## 035 · Typing and presence use private channels
+They travel over Realtime Broadcast/Presence on `match:{id}`, opened as private channels. Policies on
+`realtime.messages` let only the two members of an active match join, so someone you've unmatched
+can't watch you type. Messages themselves come through Postgres changes on the same channel and
+follow the tables' RLS.
+
+## 036 · The client picks message ids
+The browser generates the message id, shows the message straight away, and the server inserts with
+that id. The Realtime echo then replaces the optimistic copy instead of duplicating it, and a retry
+of the same id is harmless (unique key). Photos upload to `{match_id}/{id}.webp` first; if the insert
+fails, the file is removed.
+
+## 037 · Updates only touch messages on screen
+Read receipts and deletions arrive as Realtime updates. Opening a long chat marks every unread
+message read, so updates for messages outside the loaded page are ignored rather than added.
+

@@ -65,7 +65,7 @@ function PollBubble({ question, options, votedOptionId, onVote, className }: Pol
       </ul>
       <p className="mt-2 text-xs text-muted-foreground">
         {hasVoted ? `${t("chat.youVoted")} · ` : ""}
-        {t("chat.votes", { count: total })}
+        {total === 1 ? t("chat.voteOne") : t("chat.votes", { count: total })}
       </p>
     </section>
   );

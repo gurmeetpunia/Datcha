@@ -847,6 +847,21 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      list_conversations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          is_new: boolean
+          last_body: string
+          last_deleted: boolean
+          last_kind: Database["public"]["Enums"]["message_kind"]
+          last_message_at: string
+          last_sender: string
+          match_id: string
+          matched_at: string
+          other_id: string
+          unread: number
+        }[]
+      }
       mark_messages_read: { Args: { p_match_id: string }; Returns: number }
       reorder_photos: { Args: { p_photo_ids: string[] }; Returns: undefined }
       undo_last_pass: { Args: Record<PropertyKey, never>; Returns: string }

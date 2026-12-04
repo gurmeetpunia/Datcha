@@ -47,6 +47,17 @@ export const product = {
   chat: {
     /** Suggested reply chips shown on a new match */
     replyChipCount: 3,
+    /** Mirrors the messages_body_length CHECK in Postgres */
+    messageMaxLength: 2000,
+    /** Messages loaded per page in a thread */
+    pageSize: 50,
+    /** Quick reactions offered on a message */
+    reactions: ["❤️", "😂", "😮", "👍", "🔥", "🥲"],
+    /** Typing indicator: send at most this often, hide after this long without a signal */
+    typingThrottleMs: 2500,
+    typingTimeoutMs: 4000,
+    /** Signed chat image URLs live this long */
+    mediaUrlTtlSeconds: 60 * 60,
   },
 } as const;
 

@@ -126,7 +126,34 @@ Built and checked in a browser against the hosted project on 2026-12-05, at 390p
   pgTAP tests; the UI flows above were checked by hand, not by automated browser tests
 
 ## Phase 5: Chat
-- [ ] Realtime messages, images, replies, reactions, polls, typing/presence, read receipts
+Built and checked in a browser against the hosted project on 2026-12-05, at 390px (light) and 1280px (dark).
+
+- [x] `/chats`: conversations by latest activity with preview ("You: …", "Photo", "Poll: …", "message
+      deleted"), time, unread count and "New match" state, from one RPC (`list_conversations`). Refreshes
+      itself over Realtime. Verified: 55 unread showed and cleared live
+- [x] `/chats/[matchId]`: header with photo, name, online/typing; tap for their profile; day separators;
+      "You matched with … · Today"; 50 messages per page with "Load earlier" that keeps your place.
+      Verified with 55 test messages (removed afterwards)
+- [x] Messages arrive live (Postgres changes, RLS-filtered). Verified: a reply inserted for Aanya
+      appeared without a reload
+- [x] Sending is instant (client-chosen id, "sending" clock, replaced by the Realtime echo); failures
+      restore the draft. Enter sends, Shift+Enter is a new line
+- [x] Photos: compressed to WebP in the browser, uploaded to the private `chat-media` bucket, shown
+      from signed URLs. Verified upload → message → signed image
+- [x] Replies (quoted), reactions (one per person, six quick emoji), icebreaker poll voting, delete for
+      everyone (an image's file is removed from Storage too). All verified
+- [x] Read receipts: open chats mark the other person's messages read; your latest read message
+      shows "Read" live. Verified both directions. Opening a chat clears the match's "New" badge
+- [x] Suggested replies from both profiles (shared interest, their answers, their city) until you write
+- [x] Typing indicator and online dot over a private Realtime channel per match; only active match
+      members can join (`private.is_match_topic_member`, 3 pgTAP tests)
+- [x] Sample profiles are labelled in the thread: they can't sign in, so they never reply
+- [x] pgTAP: 44/44 social + 8/8 profile pass on the hosted project (7 new for chat list and channels)
+- (note) Typing and online need a second signed-in person, so they're not verified end to end yet;
+  try it with two real accounts. The channel itself joins, since messages, reads and reactions ride on it
+- (note) No unread badge on the nav's Chats tab yet, and no push notifications (later phase)
+- (note) Fixed during testing: Reply now moves focus to the message box; opening a long chat no
+  longer pulls older pages in through read-receipt updates
 
 ## Phase 6: Safety
 - [ ] Block/report/unmatch, `/admin` moderation, data export, account deletion
