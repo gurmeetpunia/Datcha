@@ -37,8 +37,8 @@ Items still marked (unverified) haven't been run yet.
       catalogues (seeded), join tables, `reorder_photos`, `complete_onboarding`, RLS on every table,
       column grants, private `photos` bucket with owner-only storage policies. Applied to the hosted project
 - [x] pgTAP `supabase/tests/profiles.test.sql`: signup creates profile, minor rejected, owner-only
-      reads, no self-verify, foreign photo path rejected, onboarding can't complete early (unverified:
-      not run yet; needs the local stack or an OK to run against the hosted project)
+      reads, no self-verify, foreign photo path rejected, onboarding can't complete early. 6/6 pass on the hosted project (2026-12-04), run as one
+      rolled-back block via `supabase db query --remote` because `supabase test db` needs Docker
 - [x] `types/database.ts` generated from the hosted project (`pnpm db:types:remote`)
 - [x] `/auth`: email → 6-digit code → session; Google via OAuth + `/auth/callback`. Verified in a
       browser: "not configured" state without env; with a placeholder env, Zod error for a bad email,
