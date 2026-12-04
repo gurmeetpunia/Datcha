@@ -30,8 +30,11 @@ type PostcardComposerProps = {
   name: string;
   /** What was liked: shown as the "front" of the postcard */
   subject: PostcardSubject | null;
-  /** Called with the validated note ("" for a plain like). */
-  onSend: (note: string) => void | Promise<void>;
+  /**
+   * Called with the validated note ("" for a plain like). Resolve `false` to keep the sheet open
+   * with the draft (the caller shows its own error); anything else closes it.
+   */
+  onSend: (note: string) => void | boolean | Promise<void | boolean>;
 };
 
 /**
@@ -64,14 +67,13 @@ function PostcardComposer({ open, onOpenChange, name, subject, onSend }: Postcar
       return;
     }
     setPending(true);
-    try {
-      await onSend(parsed.data);
-      handleOpenChange(false);
-    } catch (error) {
-      // Callers surface their own error toast; keep the draft so nothing is lost.
+    const sent = await onSend(parsed.data);
+    if (sent === false) {
+      // The caller surfaced its own error; keep the draft so nothing is lost.
       setPending(false);
-      throw error;
+      return;
     }
+    handleOpenChange(false);
   }
 
   const remaining = max - note.length;

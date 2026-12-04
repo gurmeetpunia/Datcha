@@ -17,7 +17,8 @@
     "db:test:remote": "node scripts/db-test-remote.mjs",
     "db:seed:remote": "supabase db query --remote -f supabase/seed.sql",
     "db:seed:remove:remote": "supabase db query --remote -f supabase/seed-remove.sql",
-    "seed:photos": "node scripts/generate-seed-photos.mjs"
+    "seed:photos": "node scripts/generate-seed-photos.mjs",
+    "db:seed:likes:remote": "supabase db query --remote -f supabase/seed-likes.sql"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -25,6 +26,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.87.0",
+    "motion": "^15.0.1",
     "next": "16.5.0",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.8.1",

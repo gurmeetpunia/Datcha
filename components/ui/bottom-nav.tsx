@@ -1,14 +1,22 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isActive, primaryNav } from "@/components/ui/nav-items";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Mobile tab bar (below 1024px). Badges are passed in by the shell. */
-function BottomNav({ badges = {}, className }: { badges?: Partial<Record<string, number>>; className?: string }) {
-  const pathname = usePathname();
+/** The tab bar itself; `pathname` picks the active tab ("" for none). */
+function BottomNavView({
+  pathname,
+  badges = {},
+  className,
+}: {
+  pathname: string;
+  badges?: Partial<Record<string, number>>;
+  className?: string;
+}) {
   return (
     <nav
       aria-label={t("nav.main")}
@@ -46,6 +54,23 @@ function BottomNav({ badges = {}, className }: { badges?: Partial<Record<string,
         })}
       </ul>
     </nav>
+  );
+}
+
+function LiveBottomNav(props: { badges?: Partial<Record<string, number>>; className?: string }) {
+  return <BottomNavView pathname={usePathname()} {...props} />;
+}
+
+/**
+ * Mobile tab bar (below 1024px). Badges are passed in by the shell.
+ * The current path is request data, so the live nav renders inside Suspense; until it
+ * resolves (or on routes prerendered without params) the same nav shows with no active item.
+ */
+function BottomNav(props: { badges?: Partial<Record<string, number>>; className?: string }) {
+  return (
+    <Suspense fallback={<BottomNavView pathname="" {...props} />}>
+      <LiveBottomNav {...props} />
+    </Suspense>
   );
 }
 

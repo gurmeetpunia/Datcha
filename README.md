@@ -25,6 +25,7 @@ pnpm exec supabase link --project-ref <your-project-ref>
 pnpm db:push                        # applies supabase/migrations (CLI v3 needs --remote)
 pnpm db:types:remote                # regenerates types/database.ts
 pnpm db:seed:remote                 # optional: 20 sample profiles (undo: db:seed:remove:remote)
+pnpm db:seed:likes:remote           # optional, after onboarding: 3 sample likes for /likes
 pnpm dev
 ```
 

@@ -8,11 +8,13 @@ export const sampleProfile: PublicProfile = {
   id: "00000000-0000-4000-8000-000000000001",
   firstName: "Aarav",
   age: 27,
+  pronouns: "he/him",
   city: "bengaluru",
   job: "Product designer",
   bio: "Weekday pixels, weekend filter coffee. Will plan the trip, will not pack until 2 am.",
   intention: "long_term",
   isVerified: true,
+  isSeed: false,
   photos: [
     { id: "00000000-0000-4000-8000-0000000000a1", src: "/samples/a1.svg", alt: "Sample illustration in terracotta and cream" },
     { id: "00000000-0000-4000-8000-0000000000a2", src: "/samples/a2.svg", alt: "Sample illustration in olive and peach" },

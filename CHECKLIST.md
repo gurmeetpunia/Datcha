@@ -21,7 +21,7 @@ Legend: [x] done and verified · [ ] not done · (note) caveats
 
 Not done in Phase 1, on purpose:
 - (note) ~~No auth gating~~ fixed in Phase 2
-- (note) Framer Motion not installed yet (Phase 4)
+- (note) Framer Motion not installed yet (installed in Phase 4 as `motion`)
 - (note) No automated tests yet; component a11y only checked by hand (Lighthouse/axe pass in Phase 7)
 
 ## Phase 2: Auth, onboarding, photos, profile editor, preview
@@ -97,7 +97,28 @@ Not done in Phase 3, on purpose:
   storage objects from SQL
 
 ## Phase 4: Discover, postcards, likes, matching
-- [ ] Editions via `get_edition`, swipe + buttons, undo, PostcardComposer wired, `/likes`, match overlay
+Built and checked in a browser against the hosted project on 2026-12-05, at 390px (dark) and 1280px (light).
+
+- [x] `/discover`: today's edition from `get_edition` (8 profiles, drops 19:00 IST, issue number + theme),
+      one EditionCard at a time, "1 of N" counter, skeleton while loading, "edit your preferences"
+      state when nobody fits. Verified: with the test account's preferences the edition holds Sameer
+- [x] Swipe: drag right = like, left = pass (Motion, LIKE/PASS stamps, reduced motion respected),
+      plus buttons and ← / → keys. Pass is optimistic and restored if the server refuses
+- [x] Undo last pass, free once a day (`undo_last_pass`). Verified: pass → undo brings the profile back
+      to the front; the button doesn't come back after the day's undo is spent
+- [x] Like targets on every photo and prompt open PostcardComposer (note ≤140, or "Just like");
+      super like from the action bar. Verified: a note on a prompt answer is sent and stored
+- [x] Match moment: full-screen burgundy overlay, tilted "Greetings from {city}" postcard with both
+      photos, "Send a message" (→ `/chats/{id}`) and "Keep discovering". Verified liking Sameer back
+- [x] `/likes`: who liked you, what they liked (your photo or your answer) and their note; super likes
+      starred; "See profile" sheet; "Like back" = instant match + overlay; "Pass" removes the card.
+      Verified with Aanya (photo + note) and Meera (super like on an answer)
+- [x] `/matches`: grid of active matches with "New" badges, linking to the chat
+- [x] Dev data: `pnpm db:seed:likes:remote` makes three sample profiles like every real account
+- [x] Fix: app navs read the path inside Suspense, so dynamic routes like `/chats/[matchId]` build
+- (note) "New" clears when the chat is opened, which arrives in Phase 5; `/chats/[matchId]` is a placeholder
+- (note) Matching, swipe limits and edition rules are enforced in Postgres and covered by the Phase 3
+  pgTAP tests; the UI flows above were checked by hand, not by automated browser tests
 
 ## Phase 5: Chat
 - [ ] Realtime messages, images, replies, reactions, polls, typing/presence, read receipts

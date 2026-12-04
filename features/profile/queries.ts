@@ -99,15 +99,17 @@ export function toPublicProfile(me: MyProfile): PublicProfile | null {
     id: profile.id,
     firstName: name,
     age: ageFromBirthDate(profile.birth_date),
+    pronouns: profile.pronouns,
     city: profile.city,
     job: profile.job,
     bio: profile.bio,
     intention: profile.intention,
     isVerified: profile.is_verified,
+    isSeed: profile.is_seed,
     photos: me.photos
       .filter((p) => p.url && p.status !== "rejected")
       .map((p, index) => ({ id: p.id, src: p.url ?? "", alt: t("profile.photoAlt", { name, index: index + 1 }) })),
     interests: me.interests.map((i) => i.label),
-    prompts: me.prompts.map((p) => ({ id: `${me.userId}-${p.position}`, question: p.question, answer: p.answer })),
+    prompts: me.prompts.map((p) => ({ id: String(p.promptId), question: p.question, answer: p.answer })),
   };
 }

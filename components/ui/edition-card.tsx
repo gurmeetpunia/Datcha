@@ -88,10 +88,21 @@ function EditionCard({ profile, issueLabel, onLike, className }: EditionCardProp
         className,
       )}
     >
-      {issueLabel ? (
-        <p className="px-2 pt-1 text-xs font-semibold tracking-[0.18em] text-terracotta-700 uppercase dark:text-terracotta-300">
-          {issueLabel}
-        </p>
+      {issueLabel || profile.isSeed ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1">
+          {issueLabel ? (
+            <p className="text-xs font-semibold tracking-[0.18em] text-terracotta-700 uppercase dark:text-terracotta-300">
+              {issueLabel}
+            </p>
+          ) : (
+            <span />
+          )}
+          {profile.isSeed ? (
+            <span className="rounded-full border border-dashed border-olive/50 px-3 py-1 text-xs font-semibold text-olive-700 dark:border-champagne/40 dark:text-champagne">
+              {t("edition.sample")}
+            </span>
+          ) : null}
+        </div>
       ) : null}
 
       {hero ? (
@@ -112,6 +123,7 @@ function EditionCard({ profile, issueLabel, onLike, className }: EditionCardProp
           ) : null}
         </h2>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-muted-foreground">
+          {profile.pronouns ? <li>{profile.pronouns}</li> : null}
           <li className="inline-flex items-center gap-1.5">
             <MapPin className="size-4" aria-hidden />
             {cityLabel(profile.city)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Wordmark } from "@/components/brand/wordmark";
@@ -38,9 +39,16 @@ function NavLink({ item, pathname, badge }: { item: NavItem; pathname: string; b
   );
 }
 
-/** Desktop navigation rail (≥1024px). */
-function SideNav({ badges = {}, className }: { badges?: Partial<Record<string, number>>; className?: string }) {
-  const pathname = usePathname();
+/** The rail itself; `pathname` picks the active item ("" for none). */
+function SideNavView({
+  pathname,
+  badges = {},
+  className,
+}: {
+  pathname: string;
+  badges?: Partial<Record<string, number>>;
+  className?: string;
+}) {
   return (
     <nav
       aria-label={t("nav.main")}
@@ -74,6 +82,23 @@ function SideNav({ badges = {}, className }: { badges?: Partial<Record<string, n
         </li>
       </ul>
     </nav>
+  );
+}
+
+function LiveSideNav(props: { badges?: Partial<Record<string, number>>; className?: string }) {
+  return <SideNavView pathname={usePathname()} {...props} />;
+}
+
+/**
+ * Desktop navigation rail (≥1024px).
+ * The current path is request data, so the live nav renders inside Suspense; until it
+ * resolves (or on routes prerendered without params) the same nav shows with no active item.
+ */
+function SideNav(props: { badges?: Partial<Record<string, number>>; className?: string }) {
+  return (
+    <Suspense fallback={<SideNavView pathname="" {...props} />}>
+      <LiveSideNav {...props} />
+    </Suspense>
   );
 }
 

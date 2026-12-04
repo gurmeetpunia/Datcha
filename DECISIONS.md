@@ -148,3 +148,27 @@ TAP output is kept in a PL/pgSQL variable and returned as rows. The same files s
 The auto poll is picked from `icebreakers` and copied into the match's first message, with its slug
 in `meta` so the app can translate it later. The three reply chips are derived from both profiles'
 prompts when the chat renders (Phase 5) rather than stored.
+
+## 028 · Motion is `motion`, the current name of Framer Motion
+Framer Motion is published as `motion` now (`motion/react`). It's used only for the swipe card,
+the match moment, and list enter/exit, all under `MotionConfig reducedMotion="user"`.
+
+## 029 · The deck is client state over a server-checked edition
+`/discover` loads the edition on the server and hands the profiles to a client deck. Pass is
+optimistic; like waits for the server so a refused like never shows a match. Swipes don't refresh
+the page, so undo puts the profile back in the deck itself; the "free undo left" flag is also
+tracked on the client after it's spent, and the database (`pass_undos`) stays the real limit.
+
+## 030 · Likes show what *you* posted
+A like stores `{type, id}` for a photo or prompt of the person being liked. `/likes` resolves that
+against your own profile, so you see your photo or answer next to their note.
+
+## 031 · "New" match badges come from notifications
+A match is "new" while its match notification is unread, rather than a separate column. Opening
+the chat marks it read (Phase 5).
+
+## 032 · Sample likes for testing
+With one real account there's nobody to like you back. `supabase/seed-likes.sql` makes Sameer,
+Aanya and Meera like every real onboarded user (a plain like, a note on your photo, a super like on
+an answer), after putting you in their edition so the database rules still hold. `seed-remove.sql`
+removes them with the rest of the sample data.

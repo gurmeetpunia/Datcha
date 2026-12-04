@@ -96,6 +96,9 @@
     },
     "settings": {
       "title": "Settings"
+    },
+    "chat": {
+      "title": "Chat"
     }
   },
   "edition": {
@@ -108,7 +111,18 @@
     "verified": "Verified",
     "photoOf": "Photo {index} of {total} of {name}",
     "likeThisPhoto": "Like this photo of {name}",
-    "likeThisPrompt": "Like {name}'s answer: {prompt}"
+    "likeThisPrompt": "Like {name}'s answer: {prompt}",
+    "counter": "{index} of {total}",
+    "sample": "Sample profile",
+    "noneTitle": "Nobody new fits just yet",
+    "noneBody": "Editions only include people who'd want to meet you too. Try widening who you'd like to see, or check back at {dropTime} IST.",
+    "editPreferences": "Edit preferences",
+    "swipeHint": "Drag the card or use the buttons. On a keyboard: ← to pass, → to like.",
+    "passed": "Passed on {name}.",
+    "liked": "Postcard sent to {name}.",
+    "restored": "{name} is back.",
+    "stampLike": "Like",
+    "stampPass": "Pass"
   },
   "editionThemes": {
     "romantic": "Romantic",
@@ -148,14 +162,22 @@
     "likedYourPhoto": "liked your photo",
     "likedYourPrompt": "liked your answer",
     "likedYou": "liked you",
-    "likeBack": "Like back"
+    "likeBack": "Like back",
+    "superLike": "Super like",
+    "viewProfile": "See {name}'s profile",
+    "pass": "Pass",
+    "passed": "Passed on {name}.",
+    "theirNote": "Their note",
+    "count": "{count} people sent you a postcard",
+    "countOne": "1 person sent you a postcard"
   },
   "match": {
     "title": "It's a match!",
     "greetings": "Greetings from {city}",
     "sendMessage": "Send a message",
     "keepDiscovering": "Keep discovering",
-    "postcardAlt": "Postcard with {a} and {b}"
+    "postcardAlt": "Postcard with {a} and {b}",
+    "body": "You and {name} liked each other. The chat's already warmed up with a little poll."
   },
   "chat": {
     "you": "You",
@@ -372,6 +394,17 @@
     "photoInvalid": "Something was off with that photo.",
     "saveFailed": "Couldn't save that. Please try again.",
     "emailInvalid": "That email doesn't look right.",
-    "otpInvalid": "Enter the 6-digit code from the email."
+    "otpInvalid": "Enter the 6-digit code from the email.",
+    "swipeLimit": "That's today's decisions done. Impressive. The rest can wait for tomorrow's edition.",
+    "swipeUnavailable": "This profile isn't available any more.",
+    "swipeFailed": "That didn't go through. Please try again.",
+    "undoUsed": "You've used today's free undo.",
+    "nothingToUndo": "Nothing to undo yet."
+  },
+  "matches": {
+    "new": "New",
+    "openChat": "Open chat with {name}",
+    "count": "{count} matches",
+    "countOne": "1 match"
   }
 }
