@@ -228,11 +228,11 @@ Checked on 2026-12-05 against a production build (`next start`) and the hosted S
 - [ ] **Supabase redirect URLs** (DEPLOY.md §3): Google sign-in from the live site came back to
       `http://localhost:3123/?code=…`, Supabase's fallback when the return URL isn't allowed. The app
       sends `https://datcha.vercel.app/auth/callback?next=…` correctly
-- [x] \`/privacy\`: privacy policy written from what the code actually stores, shows and deletes
+- [x] `/privacy`: privacy policy written from what the code actually stores, shows and deletes
       (GPS stripped from photos, deletion empties messages, reports kept without the account link,
       no analytics or ads). Linked from the landing footer, the sign-in page and the sitemap.
       Lighthouse 100 accessibility / SEO. Needed by Google to publish the OAuth app
-- (note) No privacy contact email yet (your choice): set \`product.legal.privacyContactEmail\` in
+- (note) No privacy contact email yet (your choice): set `product.legal.privacyContactEmail` in
   config/product.ts when you have a public address. Have the policy read by someone who knows Indian
   privacy law (DPDP Act) before a wide launch
 - [ ] Email code and Google sign-in end to end on the live site, and the DEPLOY.md §6 smoke test
