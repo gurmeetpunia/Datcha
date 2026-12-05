@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from "@supabase/supabase-js";
 import { ChatBubble } from "@/components/ui/chat-bubble";
@@ -17,6 +18,8 @@ import { t } from "@/lib/i18n";
 import { compressPhoto } from "@/lib/image-compress";
 import { shouldSkipOptimization } from "@/lib/images";
 import { createClient } from "@/lib/supabase/client";
+import { ReportDialog } from "@/features/safety/components/report-dialog";
+import { SafetyMenu } from "@/features/safety/components/safety-menu";
 import { deleteMessage, loadEarlier, markRead, react, sendMessage, votePoll } from "../actions";
 import type { ChatMessage, MessageKind, Thread } from "../types";
 import { MessageComposer } from "./message-composer";
@@ -74,6 +77,8 @@ export function ChatThread({ thread }: { thread: Thread }) {
   const [typing, setTyping] = React.useState(false);
   const [announcement, setAnnouncement] = React.useState("");
   const [profileOpen, setProfileOpen] = React.useState(false);
+  const [reportingMessage, setReportingMessage] = React.useState<string | null>(null);
+  const router = useRouter();
 
   const listRef = React.useRef<HTMLDivElement>(null);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
@@ -432,6 +437,14 @@ export function ChatThread({ thread }: { thread: Thread }) {
             </span>
           </span>
         </button>
+        <SafetyMenu
+          target={{ id: other.id, name: other.name, photos: other.profile.photos }}
+          matchId={matchId}
+          onDone={(outcome) => {
+            // Blocking or unmatching closes the chat; a plain report leaves it open.
+            if (outcome !== "reported") router.push("/chats");
+          }}
+        />
       </header>
 
       {other.profile.isSeed ? (
@@ -520,6 +533,7 @@ export function ChatThread({ thread }: { thread: Thread }) {
                         <MessageMenu
                           myReaction={myReaction}
                           canDelete={mine}
+                          onReport={!mine && m.senderId ? () => setReportingMessage(m.id) : undefined}
                           onReact={(emoji) => void setReaction(m, emoji)}
                           onReply={() => startReply(m)}
                           onDelete={() => void deleteForEveryone(m)}
@@ -569,6 +583,16 @@ export function ChatThread({ thread }: { thread: Thread }) {
       <p className="sr-only" role="status" aria-live="polite">
         {typing ? t("chat.typing", { name: other.name }) : announcement}
       </p>
+
+      <ReportDialog
+        open={reportingMessage !== null}
+        onOpenChange={(open) => (open ? undefined : setReportingMessage(null))}
+        target={{ id: other.id, name: other.name, photos: other.profile.photos }}
+        messageId={reportingMessage}
+        onReported={(blocked) => {
+          if (blocked) router.push("/chats");
+        }}
+      />
 
       <Sheet open={profileOpen} onOpenChange={setProfileOpen}>
         <SheetContent side="bottom" className="mx-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto">

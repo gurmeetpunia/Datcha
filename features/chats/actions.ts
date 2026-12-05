@@ -21,6 +21,7 @@ export type ActionResult = { ok: true } | { ok: false; message: string };
 function messageError(error: { code?: string; message?: string }): string {
   const message = error.message ?? "";
   if (message.includes("rate_limited")) return t("errors.messageLimit");
+  if (message.includes("account_suspended")) return t("errors.accountSuspended");
   if (error.code === "42501" || message.includes("row-level security")) return t("errors.chatUnavailable");
   return t("errors.messageFailed");
 }

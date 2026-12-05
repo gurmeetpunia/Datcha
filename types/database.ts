@@ -597,6 +597,7 @@ export type Database = {
           job: string | null
           onboarded_at: string | null
           pronouns: string | null
+          suspended_at: string | null
           updated_at: string
           visibility: Database["public"]["Enums"]["visibility"]
         }
@@ -615,6 +616,7 @@ export type Database = {
           job?: string | null
           onboarded_at?: string | null
           pronouns?: string | null
+          suspended_at?: string | null
           updated_at?: string
           visibility?: Database["public"]["Enums"]["visibility"]
         }
@@ -632,6 +634,7 @@ export type Database = {
           job?: string | null
           onboarded_at?: string | null
           pronouns?: string | null
+          suspended_at?: string | null
           updated_at?: string
           visibility?: Database["public"]["Enums"]["visibility"]
         }
@@ -815,6 +818,37 @@ export type Database = {
       }
     }
     Functions: {
+      admin_reinstate: { Args: { p_user: string }; Returns: undefined }
+      admin_reports: {
+        Args: { p_status?: Database["public"]["Enums"]["report_status"] }
+        Returns: {
+          created_at: string
+          details: string
+          id: string
+          message_body: string
+          message_deleted: boolean
+          message_id: string
+          message_kind: Database["public"]["Enums"]["message_kind"]
+          message_media_path: string
+          photo_id: string
+          photo_path: string
+          photo_status: Database["public"]["Enums"]["photo_status"]
+          reason: Database["public"]["Enums"]["report_reason"]
+          reporter_id: string
+          reporter_name: string
+          resolved_at: string
+          status: Database["public"]["Enums"]["report_status"]
+          target_id: string
+          target_is_seed: boolean
+          target_name: string
+          target_open_reports: number
+          target_suspended: boolean
+        }[]
+      }
+      admin_resolve_report: {
+        Args: { p_action: string; p_note?: string; p_report_id: string }
+        Returns: undefined
+      }
       block_user: { Args: { p_target: string }; Returns: undefined }
       complete_onboarding: { Args: Record<PropertyKey, never>; Returns: string }
       delete_message: { Args: { p_message_id: string }; Returns: undefined }
@@ -822,6 +856,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
       get_edition: {
         Args: { p_date?: string }
         Returns: {
@@ -847,6 +882,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_conversations: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -863,6 +899,14 @@ export type Database = {
         }[]
       }
       mark_messages_read: { Args: { p_match_id: string }; Returns: number }
+      my_blocks: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          blocked_at: string
+          first_name: string
+          user_id: string
+        }[]
+      }
       reorder_photos: { Args: { p_photo_ids: string[] }; Returns: undefined }
       undo_last_pass: { Args: Record<PropertyKey, never>; Returns: string }
       unmatch: { Args: { p_match_id: string }; Returns: undefined }

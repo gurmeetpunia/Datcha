@@ -156,7 +156,39 @@ Built and checked in a browser against the hosted project on 2026-12-05, at 390p
   longer pulls older pages in through read-receipt updates
 
 ## Phase 6: Safety
-- [ ] Block/report/unmatch, `/admin` moderation, data export, account deletion
+Built and checked in a browser against the hosted project on 2026-12-05, at 1280px and 390px (dark).
+
+- [x] One "More options" menu wherever you meet someone: Discover (counter row), Likes (each card) and
+      the chat header. Report, Block, and in a chat Unmatch, each behind a confirmation. Verified:
+      blocking Meera from /likes removes her card (the empty state shows when it was the last one)
+- [x] Report sheet: reason (6), optional details (≤1000), the photo when the reason is inappropriate
+      photos, "also block". "Report message" on the other person's messages in a chat. Verified: a
+      spam report against Sameer (sample) is stored and shows up in the export
+- [x] Unmatch closes the chat for both and sends you back to /chats. Not clicked in the browser (it
+      would have ended the test account's only chats); covered by the database tests
+- [x] Settings: blocked people with Unblock (verified: unblocking Meera brings her postcard back),
+      "Download my data", sign out, and an admin link for admins only
+- [x] Data export: `/settings/export` returns `datcha-data-YYYY-MM-DD.json` (no-store) from
+      `export_my_data()`: account, profile, preferences, prompts, interests, photos, likes and passes,
+      matches, messages you sent, reactions, poll votes, blocks, reports you filed. Verified: 200 with
+      every section
+- [x] Delete account: typed DELETE confirmation; removes your photos and the chat photos you sent from
+      Storage, then `delete_my_account()`, signs out and goes home. Verified: the button stays disabled
+      until the word matches and Cancel closes it. **Not run on a real account**; deletion is covered
+      by the database tests
+- [x] Suspension: `profiles.suspended_at`. A suspended account is paused, its active matches close,
+      and it can't swipe or send (triggers raise `account_suspended`, which the app explains)
+- [x] Admins live in `private.admins` (never set from the app). `admin_reports`,
+      `admin_resolve_report` (dismiss, remove photo, remove message, suspend) and `admin_reinstate`
+      refuse everyone else, and every decision goes into `private.moderation_log`. Admins can read only
+      reported photos and chat photos from Storage
+- [x] `/admin`: Open / Actioned / Dismissed tabs; each report shows reason, when, who it's against
+      (sample and suspended badges), who reported, open reports against them, details and the
+      reported message or photo; note + actions; "Lift suspension" on closed reports. Non-admins get
+      a 404. Verified: the 404. **The queue itself is not checked in a browser**: making the test
+      account an admin is a manual step (see README); the RPCs behind it are tested
+- [x] 20 new pgTAP tests (`safety.test.sql`), 72 in all, passing against the hosted project
+- (note) The 390px admin layout is unchecked for the same reason as the queue
 
 ## Phase 7: Polish and deploy
 - [ ] Skeletons, empty states, error boundaries, Lighthouse mobile ≥90, 3G test, deploy

@@ -4,7 +4,7 @@ import { getPublicEnv } from "@/lib/env";
 import type { Database } from "@/types/database";
 
 /** Routes that need a signed-in user. */
-const APP_PREFIXES = ["/discover", "/likes", "/matches", "/chats", "/me", "/settings"];
+const APP_PREFIXES = ["/discover", "/likes", "/matches", "/chats", "/me", "/settings", "/admin"];
 const ONBOARDING_PREFIX = "/onboarding";
 const AUTH_PATH = "/auth";
 

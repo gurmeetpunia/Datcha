@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PostcardComposer, type PostcardSubject } from "@/components/ui/postcard-composer";
 import { toast } from "@/components/ui/toast";
 import { swipe, undoPass } from "@/features/discover/actions";
+import { SafetyMenu } from "@/features/safety/components/safety-menu";
 import type { Viewer } from "@/features/discover/queries";
 import { MatchOverlay, type MatchMoment } from "@/features/matches/components/match-overlay";
 import { cityLabel } from "@/lib/format";
@@ -178,7 +179,17 @@ export function EditionDeck({ profiles, total, issueLabel, undoLeft, hasPassToda
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
             <span>{t("edition.counter", { index: Math.max(1, position), total })}</span>
-            <span className="hidden sm:inline">{t("edition.swipeHint")}</span>
+            <span className="flex items-center gap-2">
+              <span className="hidden sm:inline">{t("edition.swipeHint")}</span>
+              <SafetyMenu
+                key={current.id}
+                target={{ id: current.id, name: current.firstName, photos: current.photos }}
+                onDone={(outcome) => {
+                  // A blocked person leaves the deck at once.
+                  if (outcome !== "reported") advance(-1);
+                }}
+              />
+            </span>
           </div>
 
           <div className="relative">

@@ -14,6 +14,7 @@ export type SwipeResult =
 function swipeError(error: { code?: string; message?: string }): string {
   const message = error.message ?? "";
   if (message.includes("rate_limited")) return t("errors.swipeLimit");
+  if (message.includes("account_suspended")) return t("errors.accountSuspended");
   if (message.includes("swipe_target_unavailable") || message.includes("liked_item_invalid")) {
     return t("errors.swipeUnavailable");
   }

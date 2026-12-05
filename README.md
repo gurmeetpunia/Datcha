@@ -79,7 +79,11 @@ pnpm db:test:remote --yes           # the same tests on the hosted project, full
 
 ## Status
 
-Phases 1–3 of 7 are built and checked against a hosted Supabase project. Phase 2: sign-in (email
+Phases 1–6 of 7 are built and checked against a hosted Supabase project. Phase 6 added block,
+report, unmatch, data export, account deletion and `/admin` moderation. To make someone an admin,
+run `insert into private.admins (user_id) values ('<their user id>');` in the Supabase SQL editor.
+
+Earlier phases: Phase 2: sign-in (email
 code or link, Google), onboarding, photos, publishing and the profile editor. Phase 3: the database
 behind everything else (editions, likes, matching, chat, blocking, reports, rate limits, account
 deletion), with 40 passing pgTAP tests and 20 sample profiles. Discover, Likes, Matches and Chat

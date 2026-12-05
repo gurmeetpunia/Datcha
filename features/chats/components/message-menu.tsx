@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { DropdownMenu } from "radix-ui";
-import { Ellipsis, Reply, Trash2 } from "lucide-react";
+import { Ellipsis, Flag, Reply, Trash2 } from "lucide-react";
 import { product } from "@/config/product";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -13,13 +13,15 @@ type MessageMenuProps = {
   onReact: (emoji: string | null) => void;
   onReply: () => void;
   onDelete: () => void;
+  /** Their messages only */
+  onReport?: () => void;
 };
 
 const itemClass =
   "flex min-h-11 cursor-default items-center gap-3 rounded-xl px-3 text-[15px] outline-none select-none data-[highlighted]:bg-muted";
 
 /** Reply, react and delete for one message. Always reachable by keyboard; faint until hovered. */
-export function MessageMenu({ myReaction, canDelete, onReact, onReply, onDelete }: MessageMenuProps) {
+export function MessageMenu({ myReaction, canDelete, onReact, onReply, onDelete, onReport }: MessageMenuProps) {
   // After "Reply", focus belongs in the message box, not back on this button.
   const keepFocusAway = React.useRef(false);
   return (
@@ -71,6 +73,12 @@ export function MessageMenu({ myReaction, canDelete, onReact, onReply, onDelete 
             <Reply className="size-5" aria-hidden />
             {t("chat.reply")}
           </DropdownMenu.Item>
+          {onReport ? (
+            <DropdownMenu.Item onSelect={onReport} className={cn(itemClass, "text-destructive")}>
+              <Flag className="size-5" aria-hidden />
+              {t("safety.reportMessage")}
+            </DropdownMenu.Item>
+          ) : null}
           {canDelete ? (
             <DropdownMenu.Item onSelect={onDelete} className={cn(itemClass, "text-destructive")}>
               <Trash2 className="size-5" aria-hidden />

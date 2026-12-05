@@ -2,13 +2,15 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Heart, Star } from "lucide-react";
+import { Heart, Mail, Star } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { EditionCard } from "@/components/ui/edition-card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
 import { swipe } from "@/features/discover/actions";
+import { SafetyMenu } from "@/features/safety/components/safety-menu";
 import type { Viewer } from "@/features/discover/queries";
 import type { ReceivedLike } from "@/features/likes/queries";
 import { MatchOverlay, type MatchMoment } from "@/features/matches/components/match-overlay";
@@ -54,29 +56,36 @@ export function LikesList({ likes, viewer }: { likes: ReceivedLike[]; viewer: Vi
       <p className="sr-only" role="status" aria-live="polite">
         {announcement}
       </p>
-      <p className="text-muted-foreground">
-        {items.length === 1 ? t("likes.countOne") : t("likes.count", { count: items.length })}
-      </p>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        <AnimatePresence initial={false}>
-          {items.map((like) => (
-            <motion.li
-              key={like.profile.id}
-              layout
-              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
-              className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-champagne bg-card p-3 shadow-warm-sm dark:border-border"
-            >
-              <LikeCard
-                like={like}
-                busy={pending === like.profile.id}
-                onView={() => setViewing(like.profile)}
-                onLikeBack={() => void answer(like, "like")}
-                onPass={() => void answer(like, "pass")}
-              />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
+      {items.length === 0 ? (
+        <EmptyState icon={Mail} title={t("empty.likesTitle")} body={t("empty.likesBody")} />
+      ) : (
+        <>
+          <p className="text-muted-foreground">
+            {items.length === 1 ? t("likes.countOne") : t("likes.count", { count: items.length })}
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            <AnimatePresence initial={false}>
+              {items.map((like) => (
+                <motion.li
+                  key={like.profile.id}
+                  layout
+                  exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                  className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-champagne bg-card p-3 shadow-warm-sm dark:border-border"
+                >
+                  <LikeCard
+                    like={like}
+                    busy={pending === like.profile.id}
+                    onView={() => setViewing(like.profile)}
+                    onLikeBack={() => void answer(like, "like")}
+                    onPass={() => void answer(like, "pass")}
+                    onBlocked={() => setItems((list) => list.filter((l) => l.profile.id !== like.profile.id))}
+                  />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        </>
+      )}
 
       <Sheet open={viewing !== null} onOpenChange={(open) => (open ? undefined : setViewing(null))}>
         <SheetContent side="bottom" className="mx-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto">
@@ -99,12 +108,14 @@ function LikeCard({
   onView,
   onLikeBack,
   onPass,
+  onBlocked,
 }: {
   like: ReceivedLike;
   busy: boolean;
   onView: () => void;
   onLikeBack: () => void;
   onPass: () => void;
+  onBlocked: () => void;
 }) {
   const { profile, subject, note, kind } = like;
   const photo = profile.photos[0];
@@ -112,11 +123,12 @@ function LikeCard({
 
   return (
     <>
+      <div className="flex items-start gap-1">
       <button
         type="button"
         onClick={onView}
         aria-label={t("likes.viewProfile", { name: profile.firstName })}
-        className="flex items-center gap-3 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-champagne/50">
           {photo ? (
@@ -136,6 +148,13 @@ function LikeCard({
           </span>
         </span>
       </button>
+      <SafetyMenu
+        target={{ id: profile.id, name: profile.firstName, photos: profile.photos }}
+        onDone={(outcome) => {
+          if (outcome !== "reported") onBlocked();
+        }}
+      />
+      </div>
 
       {subject ? (
         <div className="-rotate-1 rounded-2xl border border-champagne bg-ivory p-2 dark:border-border dark:bg-night-raised">

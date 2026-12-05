@@ -40,6 +40,8 @@ function dbError(error: { code?: string; message?: string }): ActionState {
   if (error.code === "23514" && error.message?.includes("birth_date")) {
     return { ok: false, fieldErrors: { birthDate: [t("errors.under18", { minAge: 18 })] } };
   }
+  // A moderator suspended this account; Postgres keeps it paused (DECISIONS 038).
+  if (error.message?.includes("account_suspended")) return { ok: false, message: t("errors.accountSuspended") };
   return { ok: false, message: t("errors.saveFailed") };
 }
 

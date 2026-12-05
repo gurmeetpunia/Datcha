@@ -203,3 +203,25 @@ fails, the file is removed.
 Read receipts and deletions arrive as Realtime updates. Opening a long chat marks every unread
 message read, so updates for messages outside the loaded page are ignored rather than added.
 
+## 038 · Suspension pauses the account and stops it acting
+Suspending sets `profiles.suspended_at`, pauses visibility (a trigger keeps it paused) and closes the
+person's active matches. Triggers on swipes and messages refuse a suspended actor with
+`account_suspended`, so the rule holds even if the app has a bug. Lifting it clears the flag; the
+person chooses to become visible again, and closed matches stay closed.
+
+## 039 · Admins are a database table, and every decision is logged
+`private.admins` is not reachable through the API, so nobody can make themselves an admin from the
+app; it's set in SQL. The admin functions check `private.is_admin()` and refuse everyone else, and
+each decision (with the admin, action and note) is written to `private.moderation_log` in the same
+transaction. `/admin` returns a 404 to non-admins, but the database is what enforces it.
+
+## 040 · Admins see only what was reported
+Storage policies let an admin read a profile photo or chat photo only if a report points at it. A
+moderator can judge a reported picture without being able to browse everyone's photos or chats.
+
+## 041 · Export and deletion are the member's own
+`export_my_data()` returns everything you put in, and nothing about other people beyond their ids;
+the route serves it as a no-store download. Deletion needs DELETE typed out. The app removes your
+Storage files first (Supabase doesn't allow deleting Storage objects from SQL), then
+`delete_my_account()` removes the rest. Messages you sent show as "message deleted" to the other person.
+
