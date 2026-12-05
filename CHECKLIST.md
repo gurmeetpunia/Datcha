@@ -219,7 +219,17 @@ Checked on 2026-12-05 against a production build (`next start`) and the hosted S
       `x-powered-by`. Verified on responses
 - [x] Deploy config: `vercel.json` (pnpm, region `sin1` next to Supabase `ap-southeast-1`) and
       DEPLOY.md (env vars, Supabase redirect URLs, Google publishing, SMTP, smoke test)
-- [ ] **Deploy**: needs your Vercel account (DEPLOY.md). Not done
+- [x] **Deployed** at https://datcha.vercel.app (Vercel, functions in sin1). Checked on 2026-12-05:
+      / 200, /auth 200 with sign-in configured, app routes redirect to /auth when signed out,
+      unknown URLs 404 with the Datcha page, security headers present, sitemap/robots/OG image use
+      the live domain. Lighthouse mobile on the live site: / 91–92, /auth 80–96 (the same React
+      chunk took 190–760 ms between runs: this machine's CPU, not the site), accessibility and
+      best practices 100
+- [ ] **Supabase redirect URLs** (DEPLOY.md §3): Google sign-in from the live site came back to
+      `http://localhost:3123/?code=…`, Supabase's fallback when the return URL isn't allowed. The app
+      sends `https://datcha.vercel.app/auth/callback?next=…` correctly
+- [ ] Email code and Google sign-in end to end on the live site, and the DEPLOY.md §6 smoke test
+      with a second account
 - (note) Signed-in pages can't be measured by Lighthouse (it can't sign in). In the browser they
   stream data in 0.6–1.2s from this machine; most of that is round trips to Supabase in Singapore
 - (note) Typing, online status and real-to-real matching still need a second account (DEPLOY.md §6)
