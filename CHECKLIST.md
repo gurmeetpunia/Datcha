@@ -185,10 +185,11 @@ Built and checked in a browser against the hosted project on 2026-12-05, at 1280
 - [x] `/admin`: Open / Actioned / Dismissed tabs; each report shows reason, when, who it's against
       (sample and suspended badges), who reported, open reports against them, details and the
       reported message or photo; note + actions; "Lift suspension" on closed reports. Non-admins get
-      a 404. Verified: the 404. **The queue itself is not checked in a browser**: making the test
-      account an admin is a manual step (see README); the RPCs behind it are tested
+      a 404. Verified: the 404, and as an admin the test report (card, badges, details) at 1280px
+      and 390px; Dismiss with a note moves it to Dismissed and writes the note to the log. Suspend,
+      remove and lift suspension are not clicked in the browser (suspending would close the test
+      account's match); the RPCs behind them are tested
 - [x] 20 new pgTAP tests (`safety.test.sql`), 72 in all, passing against the hosted project
-- (note) The 390px admin layout is unchecked for the same reason as the queue
 
 ## Phase 7: Polish and deploy
 - [ ] Skeletons, empty states, error boundaries, Lighthouse mobile ≥90, 3G test, deploy

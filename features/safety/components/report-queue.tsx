@@ -83,16 +83,15 @@ function ReportCard({
         </time>
       </header>
 
-      <dl className="grid gap-1 text-sm sm:grid-cols-2">
+      <div className="grid gap-1 text-sm sm:grid-cols-2">
         <div>
-          <dt className="sr-only">{t("admin.against", { name: "" })}</dt>
-          <dd className="font-medium">
+          <p className="font-medium">
             {t("admin.against", { name: r.target_name ?? t("admin.someone") })}
             {r.target_is_seed ? <span className="ml-2 rounded-full border border-dashed px-2 text-xs">{t("admin.sample")}</span> : null}
             {r.target_suspended ? (
               <span className="ml-2 rounded-full bg-destructive px-2 text-xs text-cream dark:text-night">{t("admin.suspended")}</span>
             ) : null}
-          </dd>
+          </p>
         </div>
         <div className="text-muted-foreground sm:text-right">
           {t("admin.reportedBy", { name: r.reporter_name ?? t("admin.someone") })}
@@ -100,7 +99,7 @@ function ReportCard({
         <div className="text-muted-foreground">
           {r.target_open_reports === 1 ? t("admin.openReportsOne") : t("admin.openReports", { count: r.target_open_reports })}
         </div>
-      </dl>
+      </div>
 
       {r.details ? (
         <div>
