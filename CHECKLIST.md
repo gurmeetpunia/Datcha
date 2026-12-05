@@ -225,9 +225,11 @@ Checked on 2026-12-05 against a production build (`next start`) and the hosted S
       the live domain. Lighthouse mobile on the live site: / 91–92, /auth 80–96 (the same React
       chunk took 190–760 ms between runs: this machine's CPU, not the site), accessibility and
       best practices 100
-- [ ] **Supabase redirect URLs** (DEPLOY.md §3): Google sign-in from the live site came back to
-      `http://localhost:3123/?code=…`, Supabase's fallback when the return URL isn't allowed. The app
-      sends `https://datcha.vercel.app/auth/callback?next=…` correctly
+- [x] **Supabase redirect URLs** (DEPLOY.md §3) set; the Google OAuth app published with
+      `/privacy` as its policy. Verified: "Continue with Google" on the live site returns to
+      `datcha.vercel.app`, signs in and lands on /discover (before the fix it went to localhost)
+- [x] Signed-in pages on the live site: /discover, /likes, /chats, /me, /settings answer 200, first
+      byte 0.3–0.6s, complete 0.6–1.2s. The static shell is served from Vercel's edge cache
 - [x] `/privacy`: privacy policy written from what the code actually stores, shows and deletes
       (GPS stripped from photos, deletion empties messages, reports kept without the account link,
       no analytics or ads). Linked from the landing footer, the sign-in page and the sitemap.
@@ -235,8 +237,10 @@ Checked on 2026-12-05 against a production build (`next start`) and the hosted S
 - (note) No privacy contact email yet (your choice): set `product.legal.privacyContactEmail` in
   config/product.ts when you have a public address. Have the policy read by someone who knows Indian
   privacy law (DPDP Act) before a wide launch
-- [ ] Email code and Google sign-in end to end on the live site, and the DEPLOY.md §6 smoke test
-      with a second account
+- [ ] Email code sign-in on the live site (needs an inbox), and the DEPLOY.md §6 smoke test with a
+      second account
+- (note) Function region: `vercel.json` asks for sin1, but the response headers only show the edge
+  (bom1); confirm in Vercel → Project → Settings → Functions
 - (note) Signed-in pages can't be measured by Lighthouse (it can't sign in). In the browser they
   stream data in 0.6–1.2s from this machine; most of that is round trips to Supabase in Singapore
 - (note) Typing, online status and real-to-real matching still need a second account (DEPLOY.md §6)
