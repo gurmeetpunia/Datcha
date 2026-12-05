@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signInWithGoogle, sendOtp, verifyOtp, type AuthState } from "@/features/auth/actions";
-import { getPublicEnv } from "@/lib/env";
 import { t, type MessageKey } from "@/lib/i18n";
 
 const initial: AuthState = { ok: false };
@@ -37,12 +36,14 @@ function GoogleMark() {
   );
 }
 
-/** Email OTP (two steps) plus Google. Both create the account on first use. */
-export function AuthForm() {
+/**
+ * Email OTP (two steps) plus Google. Both create the account on first use.
+ * `configured` comes from the server, so the env schema (and zod) stay out of the browser bundle.
+ */
+export function AuthForm({ configured }: { configured: boolean }) {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "";
   const errorKey = callbackErrors[searchParams.get("error") ?? ""];
-  const configured = getPublicEnv() !== null;
 
   const [sendState, sendAction, sending] = React.useActionState(sendOtp, initial);
   const [verifyState, verifyAction, verifying] = React.useActionState(verifyOtp, initial);

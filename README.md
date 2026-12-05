@@ -79,7 +79,9 @@ pnpm db:test:remote --yes           # the same tests on the hosted project, full
 
 ## Status
 
-Phases 1–6 of 7 are built and checked against a hosted Supabase project. Phase 6 added block,
+All 7 phases are built and checked against a hosted Supabase project; deploying is a few dashboard
+steps in DEPLOY.md. Phase 7 added error and 404 pages, accessibility and performance fixes
+(Lighthouse mobile 91–92, axe clean), security headers and the Vercel config. Phase 6 added block,
 report, unmatch, data export, account deletion and `/admin` moderation. To make someone an admin,
 run `insert into private.admins (user_id) values ('<their user id>');` in the Supabase SQL editor.
 

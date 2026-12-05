@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AuthForm } from "@/features/auth/components/auth-form";
+import { getPublicEnv } from "@/lib/env";
 import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = { title: t("auth.title"), robots: { index: false } };
@@ -22,14 +23,20 @@ export default function AuthPage() {
         {/* Reads ?next and ?error, so it renders at request time behind Suspense. */}
         <Suspense
           fallback={
-            <div className="flex flex-col gap-3" role="status" aria-label={t("shell.loading")}>
-              <Skeleton className="h-5 w-16" />
-              <Skeleton className="h-12 w-full" />
+            // Same shape and height as AuthForm, so nothing jumps when it streams in.
+            <div className="flex flex-col gap-6" role="status" aria-label={t("shell.loading")}>
+              <div className="flex flex-col gap-3">
+                <Skeleton className="h-5 w-16" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-14 w-full rounded-full" />
+              </div>
+              <Skeleton className="h-4 w-full" />
               <Skeleton className="h-14 w-full rounded-full" />
+              <Skeleton className="mx-auto h-4 w-3/5" />
             </div>
           }
         >
-          <AuthForm />
+          <AuthForm configured={getPublicEnv() !== null} />
         </Suspense>
       </div>
     </main>

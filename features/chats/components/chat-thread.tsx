@@ -495,6 +495,7 @@ export function ChatThread({ thread }: { thread: Thread }) {
                   {separator}
                   <li>
                     <PollBubble
+                      headingAs="h2"
                       question={m.body ?? ""}
                       options={m.pollOptions.map((label, index) => ({
                         id: String(index),

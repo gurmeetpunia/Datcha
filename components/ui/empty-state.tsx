@@ -9,9 +9,11 @@ type EmptyStateProps = {
   aside?: string;
   action?: React.ReactNode;
   className?: string;
+  /** h1 when the empty state is the whole page (404, errors); h2 inside a page. */
+  titleAs?: "h1" | "h2";
 };
 
-function EmptyState({ icon: Icon, title, body, aside, action, className }: EmptyStateProps) {
+function EmptyState({ icon: Icon, title, body, aside, action, className, titleAs: Title = "h2" }: EmptyStateProps) {
   return (
     <section
       className={cn(
@@ -24,7 +26,7 @@ function EmptyState({ icon: Icon, title, body, aside, action, className }: Empty
           <Icon className="size-7" aria-hidden />
         </span>
       ) : null}
-      <h2 className="font-display text-3xl leading-tight font-semibold text-strong">{title}</h2>
+      <Title className="font-display text-3xl leading-tight font-semibold text-strong">{title}</Title>
       {body ? <p className="text-[15px] leading-relaxed text-muted-foreground">{body}</p> : null}
       {aside ? (
         <p className="-rotate-2 font-hand text-2xl text-terracotta-700 dark:text-terracotta-300">{aside}</p>

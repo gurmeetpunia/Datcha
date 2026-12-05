@@ -225,3 +225,31 @@ the route serves it as a no-store download. Deletion needs DELETE typed out. The
 Storage files first (Supabase doesn't allow deleting Storage objects from SQL), then
 `delete_my_account()` removes the rest. Messages you sent show as "message deleted" to the other person.
 
+## 042 · Supabase advisor warnings, reviewed
+After Phase 6 the advisor shows no errors and 16 warnings. 14 say signed-in users can call
+security-definer functions (`block_user`, `get_edition`, `admin_reports`…): that's intended, they
+are the app's API, each checks `auth.uid()` and the admin ones `private.is_admin()`. "Leaked
+password protection" doesn't apply: Datcha has no passwords. "Multiple permissive policies" on
+`swipes` is a small performance note (two read rules could be one); left for when it shows up in
+query times.
+
+## 043 · Security headers now, CSP later
+Every response sends nosniff, `X-Frame-Options: DENY`, a strict referrer policy, a permissions
+policy that turns off camera, microphone, location and payment APIs (photo upload uses a file
+picker, which isn't affected), and HSTS. A Content-Security-Policy needs per-request nonces for the
+theme script and Next's inline bootstrap, and a mistake there breaks sign-in or Realtime, so it's
+its own change after launch.
+
+## 044 · Performance: measure what users get
+Lighthouse's mobile score simulates slow 4G and estimates LCP from everything that loads first.
+Observed LCP on / and /auth equals first paint (0.5–0.8s); the simulated 3.5s comes from fonts and
+scripts in flight. So the fixes cut what loads early: Caveat (handwritten asides) isn't preloaded,
+an unused Cormorant weight is gone, and /auth no longer ships zod to check its own config. The
+`/auth` → zod prefetch from the landing page stays: it happens after load and makes "Log in" instant.
+We didn't switch the middleware from `getUser()` to local JWT checks to save ~100 ms for signed-in
+visitors: it changes how sign-in is enforced, which isn't a pre-launch change.
+
+## 045 · The server runs next to the database
+Supabase is in Singapore (`ap-southeast-1`), so `vercel.json` pins functions to `sin1`. A page makes
+several database calls; from a US region each would cost ~200 ms more.
+

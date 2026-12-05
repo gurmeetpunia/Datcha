@@ -11,10 +11,12 @@ type PollBubbleProps = {
   votedOptionId?: string | null;
   onVote?: (optionId: string) => void;
   className?: string;
+  /** Heading level for the question: h3 inside a sectioned page, h2 directly under a page title. */
+  headingAs?: "h2" | "h3";
 };
 
 /** The auto icebreaker poll that opens every new match. Centred, like a system card. */
-function PollBubble({ question, options, votedOptionId, onVote, className }: PollBubbleProps) {
+function PollBubble({ question, options, votedOptionId, onVote, className, headingAs: Heading = "h3" }: PollBubbleProps) {
   const total = options.reduce((sum, option) => sum + option.votes, 0);
   const hasVoted = Boolean(votedOptionId);
 
@@ -30,7 +32,7 @@ function PollBubble({ question, options, votedOptionId, onVote, className }: Pol
         <BarChart3 className="size-4" aria-hidden />
         {t("chat.pollLabel")}
       </p>
-      <h3 className="mt-2 font-display text-2xl font-semibold text-strong">{question}</h3>
+      <Heading className="mt-2 font-display text-2xl font-semibold text-strong">{question}</Heading>
       <ul className="mt-3 flex flex-col gap-2">
         {options.map((option) => {
           const percent = total === 0 ? 0 : Math.round((option.votes / total) * 100);

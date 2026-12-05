@@ -22,7 +22,7 @@ Legend: [x] done and verified · [ ] not done · (note) caveats
 Not done in Phase 1, on purpose:
 - (note) ~~No auth gating~~ fixed in Phase 2
 - (note) Framer Motion not installed yet (installed in Phase 4 as `motion`)
-- (note) No automated tests yet; component a11y only checked by hand (Lighthouse/axe pass in Phase 7)
+- (note) No automated tests yet; component a11y only checked by hand (~~Lighthouse/axe pass in Phase 7~~ done)
 
 ## Phase 2: Auth, onboarding, photos, profile editor, preview
 Built and checked end to end in a browser against the hosted Supabase project on 2026-12-04.
@@ -192,4 +192,34 @@ Built and checked in a browser against the hosted project on 2026-12-05, at 1280
 - [x] 20 new pgTAP tests (`safety.test.sql`), 72 in all, passing against the hosted project
 
 ## Phase 7: Polish and deploy
-- [ ] Skeletons, empty states, error boundaries, Lighthouse mobile ≥90, 3G test, deploy
+Checked on 2026-12-05 against a production build (`next start`) and the hosted Supabase project.
+
+- [x] Skeletons: every signed-in page streams a skeleton shaped like its content. `/auth`'s skeleton
+      now matches the form, which removed its layout shift (CLS 0.066 → 0.003)
+- [x] Empty states on every list (likes, matches, chats, edition, blocked people, admin queue);
+      /likes switches to its empty state when the last card goes
+- [x] Error boundaries: `app/error.tsx`, `app/(app)/error.tsx` (keeps the navigation), and
+      `app/global-error.tsx` (inline styles, follows the system theme). They show "Try again" and the
+      error reference, never the message. **Not triggered in the browser**: there's no safe way to make
+      the production build throw; they follow the Next 16.5 `retry` API
+- [x] 404: `app/not-found.tsx` (own `<main>`, title) and `app/(app)/not-found.tsx` (inside the shell).
+      Verified: an unknown URL (HTTP 404), a chat that doesn't exist, /admin for non-admins
+- [x] Accessibility: Lighthouse 100 on /, /auth, /styleguide. axe-core 4.14 (WCAG 2.2 AA + best
+      practice) on every signed-in page (discover, likes, matches, chats, a chat, me, preview,
+      settings, admin), the report sheet and the 404: no violations after fixing card names on
+      /likes and /matches (WCAG 2.5.3) and the poll heading level in chats
+- [x] Lighthouse mobile (simulated slow 4G, 4× CPU), medians of several runs: **/ 91**, **/auth 92**
+      (accessibility, best practices 100; SEO 100 on /, /auth is noindex on purpose). /styleguide
+      ~87: a dev page that renders every component. Real (unthrottled) first paint is 0.5–0.8s
+- [x] 3G (300 ms RTT, 700 kbps, 4× CPU): / first paint 2.4s, full 7.1s (388 KB); /auth first paint
+      1.5s, full 6.5s (336 KB). Usable, but the fonts and the React runtime are most of the weight
+- [x] Performance fixes: Caveat no longer preloaded, an unused Cormorant weight dropped, zod kept out
+      of the /auth bundle (the server tells the form whether sign-in is configured)
+- [x] Security headers (nosniff, frame DENY, referrer policy, permissions policy, HSTS), no
+      `x-powered-by`. Verified on responses
+- [x] Deploy config: `vercel.json` (pnpm, region `sin1` next to Supabase `ap-southeast-1`) and
+      DEPLOY.md (env vars, Supabase redirect URLs, Google publishing, SMTP, smoke test)
+- [ ] **Deploy**: needs your Vercel account (DEPLOY.md). Not done
+- (note) Signed-in pages can't be measured by Lighthouse (it can't sign in). In the browser they
+  stream data in 0.6–1.2s from this machine; most of that is round trips to Supabase in Singapore
+- (note) Typing, online status and real-to-real matching still need a second account (DEPLOY.md §6)

@@ -9,7 +9,7 @@ import "./globals.css";
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -20,11 +20,13 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+// Handwritten asides only: never above the fold as the main text, so not worth a preload.
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
   weight: ["500"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

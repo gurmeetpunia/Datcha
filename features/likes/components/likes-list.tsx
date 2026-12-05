@@ -124,36 +124,37 @@ function LikeCard({
   return (
     <>
       <div className="flex items-start gap-1">
-      <button
-        type="button"
-        onClick={onView}
-        aria-label={t("likes.viewProfile", { name: profile.firstName })}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-champagne/50">
-          {photo ? (
-            <Image src={photo.src} alt="" fill sizes="64px" unoptimized={shouldSkipOptimization(photo.src)} className="object-cover" />
-          ) : null}
-        </span>
-        <span className="min-w-0">
-          <span className="flex items-center gap-2 font-display text-2xl leading-tight font-semibold text-strong">
-            {profile.firstName}
-            <span className="font-medium text-foreground/80">{profile.age}</span>
-            {kind === "super" ? (
-              <Star className="size-4 fill-olive text-olive dark:fill-champagne dark:text-champagne" aria-label={t("likes.superLike")} />
+        <button
+          type="button"
+          onClick={onView}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-champagne/50">
+            {photo ? (
+              <Image src={photo.src} alt="" fill sizes="64px" unoptimized={shouldSkipOptimization(photo.src)} className="object-cover" />
             ) : null}
           </span>
-          <span className="block text-sm text-muted-foreground">
-            {cityLabel(profile.city)} · {what}
+          <span className="min-w-0">
+            <span className="flex items-center gap-2 font-display text-2xl leading-tight font-semibold text-strong">
+              {profile.firstName}{" "}
+              <span className="font-medium text-foreground/80">{profile.age}</span>
+              {kind === "super" ? (
+                <Star className="size-4 fill-olive text-olive dark:fill-champagne dark:text-champagne" aria-label={t("likes.superLike")} />
+              ) : null}
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              {cityLabel(profile.city)} · {what}
+            </span>
+            {/* Visible text first in the button name (WCAG 2.5.3), then what it does. */}
+            <span className="sr-only">{t("likes.viewProfile", { name: profile.firstName })}</span>
           </span>
-        </span>
-      </button>
-      <SafetyMenu
-        target={{ id: profile.id, name: profile.firstName, photos: profile.photos }}
-        onDone={(outcome) => {
-          if (outcome !== "reported") onBlocked();
-        }}
-      />
+        </button>
+        <SafetyMenu
+          target={{ id: profile.id, name: profile.firstName, photos: profile.photos }}
+          onDone={(outcome) => {
+            if (outcome !== "reported") onBlocked();
+          }}
+        />
       </div>
 
       {subject ? (

@@ -40,7 +40,6 @@ async function Matches() {
             <li key={matchId}>
               <Link
                 href={`/chats/${matchId}`}
-                aria-label={t("matches.openChat", { name: profile.firstName })}
                 className="group relative block aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] bg-champagne/50 shadow-warm-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {photo ? (
@@ -63,6 +62,8 @@ async function Matches() {
                     {profile.firstName} <span className="font-medium text-cream/85">{profile.age}</span>
                   </span>
                   <span className="block text-sm text-cream/85">{cityLabel(profile.city)}</span>
+                  {/* The visible text stays the start of the link name (WCAG 2.5.3); this says where it goes. */}
+                  <span className="sr-only">{t("matches.openChat", { name: profile.firstName })}</span>
                 </span>
               </Link>
             </li>

@@ -72,8 +72,6 @@
     "signOut": "Sign out"
   },
   "shell": {
-    "phasePending": "This page opens in Phase {phase}",
-    "phasePendingBody": "The screen exists, but its data isn't wired up yet. No fake profiles here.",
     "backHome": "Back to home",
     "loading": "Loading…"
   },
@@ -542,5 +540,15 @@
     "reinstate": "Lift suspension",
     "done": "Done. Logged.",
     "reinstated": "Suspension lifted. Their profile stays paused until they turn it on."
+  },
+  "status": {
+    "notFoundTitle": "This page isn't in any edition",
+    "notFoundBody": "The link may be old, or the page was taken down. Everything else is where you left it.",
+    "errorTitle": "Something went wrong on our side",
+    "errorBody": "It's not you. Try again, and if it keeps happening, come back in a little while.",
+    "retry": "Try again",
+    "home": "Back to Datcha",
+    "reference": "Reference: {digest}",
+    "offlineHint": "If you're on a patchy connection, that may be all it is."
   }
 }
