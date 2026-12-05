@@ -156,9 +156,14 @@ export default function LandingPage() {
       <footer className="border-t border-champagne dark:border-border">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted-foreground lg:px-10">
           <span>{t("landing.footerCopyright")}</span>
-          <Link href="/styleguide" className="underline-offset-4 hover:underline">
-            {t("landing.footerStyleguide")}
-          </Link>
+          <span className="flex gap-5">
+            <Link href="/privacy" className="underline-offset-4 hover:underline">
+              {t("landing.footerPrivacy")}
+            </Link>
+            <Link href="/styleguide" className="underline-offset-4 hover:underline">
+              {t("landing.footerStyleguide")}
+            </Link>
+          </span>
         </div>
       </footer>
     </div>

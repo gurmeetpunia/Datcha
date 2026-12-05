@@ -46,7 +46,8 @@
     "coverCount": "people, tonight",
     "pollQuestion": "Chai or espresso?",
     "pollChai": "Chai",
-    "pollEspresso": "Espresso"
+    "pollEspresso": "Espresso",
+    "footerPrivacy": "Privacy"
   },
   "auth": {
     "title": "Welcome to Datcha",
@@ -69,7 +70,8 @@
     "notConfiguredBody": "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (see README), then restart.",
     "errorCallback": "That sign-in link didn't work. Please try again.",
     "errorOauth": "Google sign-in couldn't start. Please try again.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "privacyLink": "Privacy policy"
   },
   "shell": {
     "backHome": "Back to home",
@@ -100,6 +102,9 @@
     },
     "admin": {
       "title": "Moderation"
+    },
+    "privacy": {
+      "title": "Privacy policy"
     }
   },
   "edition": {
@@ -550,5 +555,49 @@
     "home": "Back to Datcha",
     "reference": "Reference: {digest}",
     "offlineHint": "If you're on a patchy connection, that may be all it is."
+  },
+  "privacy": {
+    "updated": "Last updated: {date}",
+    "updatedDate": "5 December 2026",
+    "intro": "Datcha is a dating app for adults in India. This page explains what we collect, why, who can see it, and how you can take it with you or delete it.",
+    "sections": {
+      "collect": {
+        "title": "What we collect",
+        "body": "- Account: your email address. If you use Google, the name and email address Google shares with us. We never see your Google password.\n- Profile: first name, date of birth (to check you're 18 or older and show your age), gender and who you'd like to meet, city, intention, work, bio, prompt answers, interests, photos, and whether your profile is visible or paused.\n- Activity: who you like or pass on (and any note you add), your matches, messages, photos you send in chat, reactions, poll votes, the people you block and the reports you file.\n- Technical: cookies that keep you signed in, and your light or dark theme choice, stored in your browser. Our hosting providers keep standard server logs, such as IP address and time of request.\n\nWe don't collect your precise location (you pick a city), your contacts or any payment details. Location and camera details are removed from photos on your device before they're uploaded."
+      },
+      "use": {
+        "title": "How we use it",
+        "body": "- To show your profile in other members' daily editions, based on their preferences and yours.\n- To match people who like each other, and to run chat.\n- To keep Datcha safe: enforce limits, review reports and suspend accounts that break the rules.\n- To sign you in and send your sign-in codes.\n\nWe don't sell your data, show ads, or use third-party analytics or tracking."
+      },
+      "visibility": {
+        "title": "Who can see what",
+        "body": "- Other members see your profile (first name, age, city, intention, work, bio, prompts, interests and photos) when you appear in their edition, when you've liked them, or when you're matched. A paused profile doesn't appear in new editions.\n- Your email address, exact date of birth and the people you passed on are never shown to anyone.\n- Messages are seen only by the two people in the chat.\n- When you block someone, you stop seeing each other everywhere on Datcha.\n- Datcha moderators can see a report and the message or photo it's about, so they can decide what to do. They can't browse other chats or photos."
+      },
+      "providers": {
+        "title": "Services we use",
+        "body": "- Supabase, for the database, file storage and sign-in. Your data is stored in Singapore.\n- Vercel, which hosts the website.\n- Google, only if you choose \"Continue with Google\".\n- The email provider that delivers sign-in codes.\n\nThey process data only to run Datcha."
+      },
+      "retention": {
+        "title": "How long we keep it",
+        "body": "We keep your data while your account exists. When you delete your account:\n\n- Your profile, photos, likes, matches, reactions, poll votes and blocks are deleted.\n- Messages you sent are emptied and show as \"message deleted\" to the other person.\n- Reports you filed, or that were filed about you, are kept for safety, without the link to your account.\n- Our record of moderation decisions keeps only an anonymous ID.\n\nBackups held by our database provider may keep copies for a short time before they're replaced."
+      },
+      "choices": {
+        "title": "Your choices",
+        "body": "- Download your data: Settings → Download my data gives you a JSON file of everything you've put in.\n- Edit your profile, or pause it, from Me.\n- Delete your account: Settings → Delete account. It's immediate and can't be undone.\n- Report or block anyone from the menu on their profile or in your chat."
+      },
+      "age": {
+        "title": "18+ only",
+        "body": "Datcha is only for people aged 18 and over. We check the date of birth you enter. If we learn that someone is under 18, we suspend their account."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "A contact address for privacy questions is coming soon. Until then, you can download or delete your data yourself in Settings, and report any problem from inside the app.",
+        "bodyWithEmail": "For privacy questions or complaints, write to {email}."
+      },
+      "changes": {
+        "title": "Changes to this policy",
+        "body": "If we change this policy, we'll update this page and the date at the top."
+      }
+    }
   }
 }

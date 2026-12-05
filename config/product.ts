@@ -59,6 +59,14 @@ export const product = {
     /** Signed chat image URLs live this long */
     mediaUrlTtlSeconds: 60 * 60,
   },
+
+  legal: {
+    /**
+     * Public address for privacy questions, shown on /privacy. null until there is one: the page
+     * then points people to Settings and in-app reporting.
+     */
+    privacyContactEmail: null as string | null,
+  },
 } as const;
 
 /** Fixed list of supported cities. Labels live in messages/en.json under `cities`. */

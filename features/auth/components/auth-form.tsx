@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -154,7 +155,12 @@ export function AuthForm({ configured }: { configured: boolean }) {
         </Button>
       </form>
 
-      <p className="text-center text-xs text-muted-foreground">{t("auth.legal")}</p>
+      <p className="text-center text-xs text-muted-foreground">
+        {t("auth.legal")}{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+          {t("auth.privacyLink")}
+        </Link>
+      </p>
     </div>
   );
 }
